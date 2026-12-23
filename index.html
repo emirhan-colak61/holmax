@@ -214,10 +214,12 @@ else if(sy<-0.25)txt='⬆️ Yukarı bakıyorsun';
 else if(sy>0.25)txt='⬇️ Aşağı bakıyorsun';
 statusEl.textContent=txt; bigStatus.textContent=txt;
 }
-function gaze(lm,i,a,b,t,bt){
-const cx=(lm[a].x+lm[b].x)/2, cy=(lm[t].y+lm[bt].y)/2;
-const w=Math.abs(lm[b].x-lm[a].x)||.01, h=Math.abs(lm[bt].y-lm[t].y)||.01;
-return{x:(lm[i].x-cx)/(w/2), y:(lm[i].y-cy)/(h/2)};
+/* Merkez goz kapaklarindan degil, oynamayan goz koselerinden hesaplaniyor */
+function gaze(lm,i,a,b){
+const cx=(lm[a].x+lm[b].x)/2;
+const cy=(lm[a].y+lm[b].y)/2;
+const w=Math.abs(lm[b].x-lm[a].x)||.01;
+return{x:(lm[i].x-cx)/(w/2), y:(lm[i].y-cy)/(w/2)};
 }
 const fm=new FaceMesh({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${f}`});
 fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
@@ -225,9 +227,9 @@ fm.onResults(r=>{
 if(!isOn)return;
 if(!r.multiFaceLandmarks?.length){statusEl.textContent='Yüz bulunamadı, kameraya bak.';bigStatus.textContent='Yüz bulunamadı, kameraya bak.';return}
 const lm=r.multiFaceLandmarks[0];
-const l=gaze(lm,468,33,133,159,145), rr=gaze(lm,473,362,263,386,374);
+const l=gaze(lm,468,33,133), rr=gaze(lm,473,362,263);
 let dx=Math.max(-1,Math.min(1,-((l.x+rr.x)/2)*2.2));
-let dy=Math.max(-1,Math.min(1,(((l.y+rr.y)/2)-0.08)*3.4));
+let dy=Math.max(-1,Math.min(1,((l.y+rr.y)/2)*2.6));
 setEyes(dx,dy);
 });
 function stopCam(){
