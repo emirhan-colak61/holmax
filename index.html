@@ -250,7 +250,7 @@ kare++; merkezY+=y/KALIBRASYON;
 yaz('Kalibrasyon: ekranın ortasına bak...');
 return;
 }
-setEyes(sinirla(-x*2.2),sinirla((y-merkezY)*DIKEY_HASSASIYET));
+setEyes(sinirla(-x*2.2),sinirla((merkezY-y)*DIKEY_HASSASIYET));
 });
 function stopCam(){
 isOn=false; kare=0; merkezY=0;
