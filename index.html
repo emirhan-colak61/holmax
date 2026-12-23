@@ -199,6 +199,12 @@ const bigL=document.getElementById('bigL'),bigR=document.getElementById('bigR');
 const statusEl=document.getElementById('status'),bigStatus=document.getElementById('bigStatus');
 const video=document.getElementById('preview'),btn=document.getElementById('camBtn');
 let sx=0,sy=0,camera=null,isOn=false;
+let kare=0,merkezY=0;
+const KALIBRASYON=30;      // açılışta ortaya bakılan kare sayısı
+const DIKEY_HASSASIYET=2.2; // az hareket ederse artır, titrerse azalt
+
+function yaz(t){statusEl.textContent=t;bigStatus.textContent=t}
+const sinirla=v=>Math.max(-1,Math.min(1,v));
 
 function setEyes(dx,dy){
 sx+=(dx-sx)*.35; sy+=(dy-sy)*.35;
@@ -212,28 +218,42 @@ if(sx<-0.35)txt='⬅️ Sola bakıyorsun';
 else if(sx>0.35)txt='➡️ Sağa bakıyorsun';
 else if(sy<-0.25)txt='⬆️ Yukarı bakıyorsun';
 else if(sy>0.25)txt='⬇️ Aşağı bakıyorsun';
-statusEl.textContent=txt; bigStatus.textContent=txt;
+yaz(txt);
 }
-/* Merkez goz kapaklarindan degil, oynamayan goz koselerinden hesaplaniyor */
-function gaze(lm,i,a,b){
+/* Yatay: irisin göz köşelerine göre yeri */
+function yatay(lm,i,a,b){
 const cx=(lm[a].x+lm[b].x)/2;
+const w=Math.abs(lm[b].x-lm[a].x)||.01;
+return (lm[i].x-cx)/(w/2);
+}
+/* Dikey: iris + üst kapak (aşağı bakınca ikisi de iner) */
+function dikey(lm,iris,kapak,a,b){
 const cy=(lm[a].y+lm[b].y)/2;
 const w=Math.abs(lm[b].x-lm[a].x)||.01;
-return{x:(lm[i].x-cx)/(w/2), y:(lm[i].y-cy)/(w/2)};
+return ((lm[iris].y-cy)+(lm[kapak].y-cy))/(w/2);
+}
+/* Göz kırparken ölçüm alma */
+function kapali(lm,ust,alt,a,b){
+return Math.abs(lm[alt].y-lm[ust].y)/(Math.abs(lm[b].x-lm[a].x)||.01)<0.1;
 }
 const fm=new FaceMesh({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${f}`});
 fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
 fm.onResults(r=>{
 if(!isOn)return;
-if(!r.multiFaceLandmarks?.length){statusEl.textContent='Yüz bulunamadı, kameraya bak.';bigStatus.textContent='Yüz bulunamadı, kameraya bak.';return}
+if(!r.multiFaceLandmarks?.length){yaz('Yüz bulunamadı, kameraya bak.');return}
 const lm=r.multiFaceLandmarks[0];
-const l=gaze(lm,468,33,133), rr=gaze(lm,473,362,263);
-let dx=Math.max(-1,Math.min(1,-((l.x+rr.x)/2)*2.2));
-let dy=Math.max(-1,Math.min(1,((l.y+rr.y)/2)*2.6));
-setEyes(dx,dy);
+if(kapali(lm,159,145,33,133)||kapali(lm,386,374,362,263))return;
+const x=(yatay(lm,468,33,133)+yatay(lm,473,362,263))/2;
+const y=(dikey(lm,468,159,33,133)+dikey(lm,473,386,362,263))/2;
+if(kare<KALIBRASYON){
+kare++; merkezY+=y/KALIBRASYON;
+yaz('Kalibrasyon: ekranın ortasına bak...');
+return;
+}
+setEyes(sinirla(-x*2.2),sinirla((y-merkezY)*DIKEY_HASSASIYET));
 });
 function stopCam(){
-isOn=false;
+isOn=false; kare=0; merkezY=0;
 if(video.srcObject){video.srcObject.getTracks().forEach(t=>t.stop());video.srcObject=null}
 if(camera&&camera.stop)camera.stop();
 video.style.display='none'; sx=0; sy=0;
@@ -253,7 +273,7 @@ video.style.display='block';
 document.getElementById('sensor').setAttribute('fill','#38e8ff');
 document.getElementById('hud').textContent='AI • ON';
 btn.textContent='⏹️ Kamerayı Kapat'; btn.classList.add('off');
-statusEl.textContent='👁️ Kamera açık, sağa sola bak.';
+yaz('👁️ Kamera açık, ortaya bak.');
 }catch(e){stopCam();statusEl.textContent='Kamera açılamadı, izin verdiğinden emin ol.'}
 };
 </script>
