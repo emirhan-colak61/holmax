@@ -43,7 +43,6 @@ h2{text-align:center;font-size:34px;margin-bottom:10px}h2 span{color:var(--a)}
 .social{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .social a{background:#0d2440;color:#fff;text-decoration:none;padding:13px 20px;border-radius:10px;border:1px solid var(--line);font-weight:700}
 footer{text-align:center;padding:24px;color:var(--m);font-size:14px}
-/* Tam ekran göz modu */
 #bigMode{display:none;position:fixed;inset:0;background:#040d1a;z-index:99;flex-direction:column;align-items:center;justify-content:center}
 #bigMode.on{display:flex}
 #bigMode svg{width:96vw;max-width:900px}
@@ -172,7 +171,6 @@ footer{text-align:center;padding:24px;color:var(--m);font-size:14px}
 </div>
 <footer>© 2026 HOLMAX — Dünyayı istediğin gibi gör.</footer>
 
-<!-- Tam ekran gözler -->
 <div id="bigMode">
 <button id="closeBig" onclick="closeBig()">✕ Kapat</button>
 <svg viewBox="0 0 700 320" fill="none">
@@ -204,8 +202,7 @@ let sx=0,sy=0,camera=null,isOn=false;
 
 function setEyes(dx,dy){
 sx+=(dx-sx)*.35; sy+=(dy-sy)*.35;
-/* Hareket bilerek büyütüldü: küçük gözde 34px, büyük gözde 62px */
-const x=sx*34, y=sy*22, bx=sx*62, by=sy*42;
+const x=sx*34, y=sy*26, bx=sx*62, by=sy*50;
 eyeL.setAttribute('transform',`translate(${x},${y})`);
 eyeR.setAttribute('transform',`translate(${x},${y})`);
 bigL.setAttribute('transform',`translate(${bx},${by})`);
@@ -213,8 +210,8 @@ bigR.setAttribute('transform',`translate(${bx},${by})`);
 let txt='👁️ Ortaya bakıyorsun';
 if(sx<-0.35)txt='⬅️ Sola bakıyorsun';
 else if(sx>0.35)txt='➡️ Sağa bakıyorsun';
-else if(sy<-0.35)txt='⬆️ Yukarı bakıyorsun';
-else if(sy>0.35)txt='⬇️ Aşağı bakıyorsun';
+else if(sy<-0.25)txt='⬆️ Yukarı bakıyorsun';
+else if(sy>0.25)txt='⬇️ Aşağı bakıyorsun';
 statusEl.textContent=txt; bigStatus.textContent=txt;
 }
 function gaze(lm,i,a,b,t,bt){
@@ -229,9 +226,8 @@ if(!isOn)return;
 if(!r.multiFaceLandmarks?.length){statusEl.textContent='Yüz bulunamadı, kameraya bak.';bigStatus.textContent='Yüz bulunamadı, kameraya bak.';return}
 const lm=r.multiFaceLandmarks[0];
 const l=gaze(lm,468,33,133,159,145), rr=gaze(lm,473,362,263,386,374);
-/* Hassasiyet artırıldı: 1.4 yerine 2.2 */
 let dx=Math.max(-1,Math.min(1,-((l.x+rr.x)/2)*2.2));
-let dy=Math.max(-1,Math.min(1,((l.y+rr.y)/2)*1.9));
+let dy=Math.max(-1,Math.min(1,(((l.y+rr.y)/2)-0.08)*3.4));
 setEyes(dx,dy);
 });
 function stopCam(){
