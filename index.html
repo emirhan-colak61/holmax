@@ -63,21 +63,21 @@ footer{text-align:center;padding:24px;color:var(--m);font-size:14px}
 <button class="btn ghost" onclick="openBig()">👁️ Tam Ekran Göz Modu</button>
 
 <div class="box">
-<svg viewBox="0 0 700 320" fill="none">
-<defs><linearGradient id="f" x1="0" x2="700"><stop stop-color="#38e8ff"/><stop offset="1" stop-color="#0077ff"/></linearGradient>
-<linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#38e8ff" stop-opacity=".18"/><stop offset="1" stop-color="#0077ff" stop-opacity=".05"/></linearGradient></defs>
-<path d="M85 105 L25 90 Q10 88 12 105 L18 135" stroke="url(#f)" stroke-width="14" stroke-linecap="round"/>
-<path d="M615 105 L675 90 Q690 88 688 105 L682 135" stroke="url(#f)" stroke-width="14" stroke-linecap="round"/>
-<path d="M95 80 H315 L300 215 Q295 245 260 245 H150 Q115 245 108 215 L95 80Z" fill="url(#l)" stroke="url(#f)" stroke-width="9"/>
-<path d="M385 80 H605 L592 215 Q585 245 550 245 H440 Q405 245 400 215 L385 80Z" fill="url(#l)" stroke="url(#f)" stroke-width="9"/>
-<path d="M315 110 Q350 90 385 110" stroke="url(#f)" stroke-width="10" stroke-linecap="round"/>
-<g id="gozL" transform="translate(205,165)"></g><g id="gozR" transform="translate(495,165)"></g>
-<circle cx="115" cy="100" r="8" fill="#040d1a" stroke="#38e8ff" stroke-width="3"/>
-<circle cx="585" cy="100" r="8" fill="#040d1a" stroke="#38e8ff" stroke-width="3"/>
-<circle id="sensor" cx="350" cy="100" r="6" fill="#64748b"/>
-<text id="hud" x="350" y="62" fill="#38e8ff" font-size="15" font-weight="bold" text-anchor="middle">AI • OFF</text>
-<text x="205" y="290" fill="#94a3b8" font-size="13" text-anchor="middle">Akıllı Cam</text>
-<text x="495" y="290" fill="#94a3b8" font-size="13" text-anchor="middle">Göz Takibi</text>
+<svg viewBox="0 0 700 430" fill="none" style="max-width:600px;margin:auto">
+<defs>
+<linearGradient id="kabuk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8eef6"/><stop offset=".5" stop-color="#8fa0b8"/><stop offset="1" stop-color="#2b3a52"/></linearGradient>
+<linearGradient id="vizor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b3a63"/><stop offset=".45" stop-color="#050d1c"/><stop offset="1" stop-color="#0a2850"/></linearGradient>
+</defs>
+<path d="M150 230 C140 80 235 22 350 22 C465 22 560 80 550 230 C546 320 500 385 430 400 Q350 415 270 400 C200 385 154 320 150 230Z" fill="url(#kabuk)"/>
+<path d="M305 25 Q350 15 395 25 L380 112 Q350 105 320 112Z" fill="#17263e"/>
+<rect x="128" y="175" width="40" height="95" rx="18" fill="#17263e" stroke="#38e8ff" stroke-width="2"/>
+<rect x="532" y="175" width="40" height="95" rx="18" fill="#17263e" stroke="#38e8ff" stroke-width="2"/>
+<path d="M172 165 Q180 118 260 112 Q350 102 440 112 Q520 118 528 165 Q540 260 485 282 Q430 298 385 268 Q350 246 315 268 Q270 298 215 282 Q160 260 172 165Z" fill="url(#vizor)" stroke="#38e8ff" stroke-width="3"/>
+<path d="M192 152 Q260 122 390 126" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".18"/>
+<g id="gozL" transform="translate(270,195) scale(.62)"></g><g id="gozR" transform="translate(430,195) scale(.62)"></g>
+<path d="M280 340 H420 M295 358 H405 M312 376 H388" stroke="#38e8ff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+<circle id="sensor" cx="350" cy="130" r="5" fill="#64748b"/>
+<text id="hud" x="350" y="80" fill="#38e8ff" font-size="14" font-weight="bold" text-anchor="middle">AI • OFF</text>
 </svg>
 <video id="preview" autoplay playsinline muted></video>
 <div id="status">Kamera kapalı.</div>
@@ -172,7 +172,7 @@ footer{text-align:center;padding:24px;color:var(--m);font-size:14px}
 <div id="bigMode">
 <button id="closeBig" onclick="closeBig()">✕ Kapat</button>
 <svg viewBox="0 0 700 320" fill="none">
-<g id="bgozL" transform="translate(185,160) scale(2.1)"></g><g id="bgozR" transform="translate(515,160) scale(2.1)"></g>
+<g id="bgozL" transform="translate(210,160) scale(1.4)"></g><g id="bgozR" transform="translate(490,160) scale(1.4)"></g>
 </svg>
 <div id="bigStatus">Kamera kapalı, önce kamerayı aç.</div>
 </div>
