@@ -4,64 +4,85 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HOLMAX | Dünyayı İstediğin Gibi Gör</title>
+<meta name="description" content="HOLMAX yapay zekâ destekli, göz kontrollü yeni nesil akıllı gözlük sistemi. Dünyayı istediğin gibi gör.">
+<meta property="og:title" content="HOLMAX | Dünyayı İstediğin Gibi Gör">
+<meta property="og:description" content="Gerçek dünyayı kapatmayan, bakışınla kontrol edebildiğin yapay zekâ destekli akıllı gözlük.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#040d1a;--card:#09182d;--a:#38e8ff;--b:#0077ff;--t:#f0f6fc;--m:#94a3b8;--line:rgba(56,232,255,.25)}
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:var(--bg);color:var(--t);line-height:1.8}
-header{position:sticky;top:0;background:rgba(4,13,26,.95);padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);z-index:9}
-.logo{font-size:24px;font-weight:900;letter-spacing:2px;cursor:pointer}.logo span{color:var(--a)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',Arial,sans-serif}
+h1,h2,h3,.logo{font-family:'Space Grotesk',Arial,sans-serif}
+body{background:var(--bg);color:var(--t);line-height:1.75}
+header{position:sticky;top:0;background:rgba(4,13,26,.92);backdrop-filter:blur(10px);padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);z-index:9}
+.logo{font-size:24px;font-weight:700;letter-spacing:2px;cursor:pointer;display:flex;align-items:center;gap:10px}.logo span{color:var(--a)}
+.tagline{color:var(--m);font-size:14px}
+@media(max-width:520px){.tagline{display:none}}
 .hero{text-align:center;padding:50px 5% 30px;background:radial-gradient(circle at top,rgba(0,119,255,.28),transparent 65%)}
-.badge{display:inline-block;border:1px solid var(--a);color:var(--a);padding:6px 16px;border-radius:99px;font-size:12px;letter-spacing:1px}
-h1{font-size:clamp(34px,7vw,58px);line-height:1.15;margin:20px 0}h1 span{color:var(--a)}
-.hero p{color:var(--m);max-width:720px;margin:auto}
-.btn{display:inline-block;margin:20px 5px 0;padding:14px 24px;border-radius:10px;border:0;font-weight:700;cursor:pointer;font-size:16px}
+.badge{display:inline-block;border:1px solid var(--a);color:var(--a);padding:6px 16px;border-radius:99px;font-size:12px;letter-spacing:1.2px;font-weight:600}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.12;margin:20px 0}h1 span{color:var(--a)}
+.hero p{color:var(--m);max-width:720px;margin:auto;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;border:0;font-weight:700;cursor:pointer;font-size:15px;transition:transform .15s ease,opacity .15s ease}
+.btn:hover{transform:translateY(-1px)}
 .primary{background:linear-gradient(135deg,var(--a),var(--b));color:#04101f}
 .primary.off{background:#ef4444;color:#fff}
-.ghost{background:transparent;color:#fff;border:1px solid var(--line)}
-.box{max-width:820px;margin:30px auto 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;position:relative}
-.box svg{width:100%;height:auto;display:block}
-#preview{position:absolute;right:12px;top:12px;width:84px;height:63px;object-fit:cover;border:2px solid var(--a);border-radius:10px;transform:scaleX(-1);display:none;opacity:.9}
-#status{color:var(--a);font-weight:700;font-size:17px;margin-top:10px;min-height:28px}
-.wrap{max-width:1100px;margin:auto;padding:45px 5%}
+.ghost{background:rgba(9,24,45,.7);color:#fff;border:1px solid var(--line)}
+.box{max-width:820px;margin:30px auto 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;position:relative;overflow:hidden}
+.box svg{width:100%;height:auto;display:block;transform-origin:center}
+.kapak,.cizgi{transition:transform .08s ease-out}
+#preview{position:absolute;right:12px;top:12px;width:96px;height:72px;object-fit:cover;border:2px solid var(--a);border-radius:10px;transform:scaleX(-1);display:none;opacity:.92}
+@media(max-width:520px){#preview{width:76px;height:57px}}
+#status{color:var(--a);font-weight:700;font-size:16px;margin-top:10px;min-height:28px}
+.wrap{max-width:1100px;margin:auto;padding:48px 5%}
 h2{text-align:center;font-size:34px;margin-bottom:10px}h2 span{color:var(--a)}
 .sub{text-align:center;color:var(--m);max-width:700px;margin:0 auto 30px}
 .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.menu button{background:var(--card);color:var(--t);border:1px solid var(--line);border-radius:18px;padding:28px 22px;text-align:left;cursor:pointer}
-.menu .icon{font-size:42px}.menu h3{font-size:21px;margin:10px 0 6px}.menu p{color:var(--m);font-size:15px}
-.menu .go{color:var(--a);font-weight:700;margin-top:14px}
+.menu button{background:var(--card);color:var(--t);border:1px solid var(--line);border-radius:18px;padding:28px 22px;text-align:left;cursor:pointer;transition:border-color .2s ease,transform .2s ease}
+.menu button:hover{border-color:var(--a);transform:translateY(-3px)}
+.menu .icon{font-size:40px}.menu h3{font-size:21px;margin:10px 0 6px}.menu p{color:var(--m);font-size:15px}
+.menu .go{color:var(--a);font-weight:700;margin-top:14px;font-size:14px}
 .page{display:none;max-width:900px;margin:auto;padding:40px 5% 60px}
 .page.active{display:block}
 .back{background:transparent;color:var(--a);border:1px solid var(--line);padding:10px 18px;border-radius:9px;cursor:pointer;font-weight:700;margin-bottom:24px}
-.visual{background:linear-gradient(135deg,rgba(56,232,255,.16),rgba(0,119,255,.08));border:1px solid var(--line);border-radius:20px;padding:36px 20px;text-align:center;font-size:70px;margin:24px 0}
-.visual small{display:block;font-size:15px;color:var(--m);margin-top:10px}
+.visual{background:linear-gradient(135deg,rgba(56,232,255,.16),rgba(0,119,255,.08));border:1px solid var(--line);border-radius:20px;padding:36px 20px;text-align:center;font-size:66px;margin:24px 0}
+.visual small{display:block;font-size:15px;color:var(--m);margin-top:10px;font-family:'Inter',Arial,sans-serif}
 .page h2{text-align:left}.page h3{color:var(--a);margin:26px 0 8px;font-size:22px}
 .page p{color:#cbd5e1;margin-bottom:14px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
 .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
 .step b{font-size:34px}.step p{color:var(--m);font-size:15px}
-.contact{background:var(--card);border-top:1px solid var(--line);padding:50px 5%;text-align:center}
-.social{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.social a{background:#0d2440;color:#fff;text-decoration:none;padding:13px 20px;border-radius:10px;border:1px solid var(--line);font-weight:700}
+.contact{background:var(--card);border-top:1px solid var(--line);padding:52px 5%;text-align:center}
+.contact-grid{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;max-width:920px;margin-left:auto;margin-right:auto}
+.contact-item{background:#0d2440;color:#fff;text-decoration:none;padding:13px 20px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:15px;transition:border-color .2s ease}
+a.contact-item:hover{border-color:var(--a)}
 footer{text-align:center;padding:24px;color:var(--m);font-size:14px}
 #bigMode{display:none;position:fixed;inset:0;background:#040d1a;z-index:99;flex-direction:column;align-items:center;justify-content:center}
 #bigMode.on{display:flex}
-#bigMode svg{width:96vw;max-width:900px}
-#bigStatus{color:var(--a);font-size:22px;font-weight:700;margin-top:10px}
+#bigMode svg{width:96vw;max-width:900px;transform-origin:center}
+#bigStatus{color:var(--a);font-size:22px;font-weight:700;margin-top:10px;text-align:center;padding:0 16px}
 #closeBig{position:absolute;top:16px;right:16px;background:#ef4444;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
 
-<header><div class="logo" onclick="showPage('home')">HOL<span>MAX</span></div><div style="color:#94a3b8;font-size:14px">Dünyayı istediğin gibi gör</div></header>
+<header>
+<div class="logo" onclick="showPage('home')">HOL<span>MAX</span></div>
+<div class="tagline">Dünyayı istediğin gibi gör</div>
+</header>
 
 <div id="home" class="page active" style="max-width:none;padding:0">
 <div class="hero">
 <div class="badge">YAPAY ZEKÂ DESTEKLİ AKILLI GÖZLÜK</div>
 <h1>Dünyayı <span>İstediğin Gibi</span> Gör.</h1>
 <p>HOLMAX gerçek dünyayı kapatmaz. Gerçek dünyayı dijital ortama taşır, yapay zekâ ile birleştirir ve bakışınla kontrol etmeni sağlar.</p>
+<div class="actions">
 <button class="btn primary" id="camBtn">📷 Kamerayı Aç</button>
 <button class="btn ghost" onclick="openBig()">👁️ Tam Ekran Göz Modu</button>
 <button class="btn ghost" onclick="sifirla()">🔄 Gözleri Sıfırla</button>
+</div>
 
 <div class="box">
 <svg viewBox="0 0 700 430" fill="none" style="max-width:600px;margin:auto">
@@ -87,7 +108,7 @@ footer{text-align:center;padding:24px;color:var(--m);font-size:14px}
 
 <div class="wrap">
 <h2>HOLMAX'ı <span>Keşfet</span></h2>
-<p class="sub">Bir karta tıkla, o konu ayrı sayfada görsellerle ve detaylı yazılarla açılsın.</p>
+<p class="sub">Bir karta tıkla, o konu ayrı sayfada detaylı olarak açılsın.</p>
 <div class="menu">
 <button onclick="showPage('nedir')"><div class="icon">🕶️</div><h3>HOLMAX Nedir?</h3><p>Normal gözlükten farkı ne, ne işe yarıyor?</p><div class="go">Sayfayı Aç →</div></button>
 <button onclick="showPage('nasil')"><div class="icon">👁️</div><h3>Nasıl Çalışır?</h3><p>Göz takibi ve komut sistemi adım adım.</p><div class="go">Sayfayı Aç →</div></button>
@@ -117,7 +138,7 @@ footer{text-align:center;padding:24px;color:var(--m);font-size:14px}
 <div class="step"><b>🗣️</b><h3>Komut Ver</h3><p>Ne istediğini söylersin, yapay zekâ komutu anlar.</p></div>
 <div class="step"><b>🤖</b><h3>Uygulasın</h3><p>Cisimsiz asistan işlemi baktığın yerde gerçekleştirir.</p></div>
 </div>
-<p>Kontrol için telefona dokunmana, fare kullanmana veya ek bir cihaz taşımasına gerek yoktur. Bakışın imlecin, sesin komutun, yapay zekâ ise yardımcın olur.</p>
+<p>Kontrol için telefona dokunmana, fare kullanmana veya ek bir cihaz taşımana gerek yoktur. Bakışın imlecin, sesin komutun, yapay zekâ ise yardımcın olur.</p>
 <h3>Yapay zekâ ile insan zihninin uyumu</h3>
 <p>HOLMAX, yapay zekâ ile insan zihni arasında bir köprü kurar. Kullanıcı ne istediğini belirtir, sistem bunu dijital dünyada uygular.</p>
 </div>
@@ -159,13 +180,12 @@ footer{text-align:center;padding:24px;color:var(--m);font-size:14px}
 
 <div class="contact">
 <h2>İletişim</h2>
-<p style="color:#94a3b8">HOLMAX hakkında bilgi almak, projeyi takip etmek veya bizimle iletişime geçmek için:</p>
-<div class="social">
-<a href="mailto:holmax@ornek.com">✉️ holmax@ornek.com</a>
-<a href="https://instagram.com/" target="_blank">📸 Instagram</a>
-<a href="https://youtube.com/" target="_blank">▶️ YouTube</a>
-<a href="https://tiktok.com/" target="_blank">🎵 TikTok</a>
-<a href="https://x.com/" target="_blank">𝕏 X</a>
+<p style="color:#94a3b8">HOLMAX hakkında bilgi almak veya bizimle iletişime geçmek için:</p>
+<div class="contact-grid">
+<a class="contact-item" href="mailto:info@holmax.tech">✉️ info@holmax.tech</a>
+<a class="contact-item" href="tel:+908504410024">📞 +90 (850) 441 00 24</a>
+<a class="contact-item" href="https://www.holmax.tech" target="_blank" rel="noopener">🌐 www.holmax.tech</a>
+<div class="contact-item">📍 Teknopark İstanbul, Pendik</div>
 </div>
 </div>
 <footer>© 2026 HOLMAX — Dünyayı istediğin gibi gör.</footer>
@@ -179,11 +199,17 @@ footer{text-align:center;padding:24px;color:var(--m);font-size:14px}
 </div>
 
 <script>
-function showPage(id){
+const PAGES=['home','nedir','nasil','ozellikler','kullanim','vizyon','sss'];
+function showPage(id,push=true){
+if(!PAGES.includes(id))id='home';
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
+if(push&&location.hash!=='#'+id)history.pushState(null,'',id==='home'?'#home':'#'+id);
 window.scrollTo({top:0,behavior:'smooth'});
 }
+window.addEventListener('popstate',()=>showPage((location.hash||'#home').slice(1),false));
+if(location.hash)showPage(location.hash.slice(1),false);
+
 function openBig(){document.getElementById('bigMode').classList.add('on')}
 function closeBig(){document.getElementById('bigMode').classList.remove('on')}
 </script>
@@ -261,22 +287,21 @@ g.querySelector('.cizgi').setAttribute('transform',`scale(1,${k})`);
 });
 }
 const enAcik=[.28,.28];
-/* Her gözün açıklığını kişiye göre ölçer */
 function aciklik(lm,n,ust,alt,a,b){
 const o=Math.hypot(lm[alt].x-lm[ust].x,(lm[alt].y-lm[ust].y)*.75)/(Math.hypot(lm[b].x-lm[a].x,(lm[b].y-lm[a].y)*.75)||.01);
-enAcik[n]=Math.max(o,o>enAcik[n]*.7?enAcik[n]*.995:enAcik[n],.18); // kapak inikken ölçü bozulmaz
-return o/enAcik[n]; // 1 = tam açık
+enAcik[n]=Math.max(o,o>enAcik[n]*.7?enAcik[n]*.995:enAcik[n],.18);
+return o/enAcik[n];
 }
 const statusEl=document.getElementById('status'),bigStatus=document.getElementById('bigStatus');
 const video=document.getElementById('preview'),btn=document.getElementById('camBtn');
 let sx=0,sy=0,camera=null,isOn=false;
 let kare=0,merkezY=0,merkezA=0;
-const KIRPMA=.45;          // kapak bu oranın altındaysa inik
-const KIRPMA_SURESI=350;   // ms; daha uzunsa aşağı bakış
+const KIRPMA=.45;
+const KIRPMA_SURESI=350;
 let inikten=0;
-const ASAGI_GUCU=2.5; // aşağı bakış gücü
-const KALIBRASYON=30;      // merkezin oturduğu ilk kare sayısı
-const DIKEY_HASSASIYET=2.2; // az hareket ederse artır, titrerse azalt
+const ASAGI_GUCU=2.5;
+const KALIBRASYON=30;
+const DIKEY_HASSASIYET=2.2;
 
 function yaz(t){statusEl.textContent=bigStatus.textContent=t+mimik}
 const sinirla=v=>Math.max(-1,Math.min(1,v));
@@ -295,13 +320,11 @@ else if(sy<-0.25)txt='⬆️ Yukarı bakıyorsun';
 else if(sy>0.25)txt='⬇️ Aşağı bakıyorsun';
 yaz(txt);
 }
-/* Yatay: irisin göz köşelerine göre yeri */
 function yatay(lm,i,a,b){
 const cx=(lm[a].x+lm[b].x)/2;
 const w=Math.abs(lm[b].x-lm[a].x)||.01;
 return (lm[i].x-cx)/(w/2);
 }
-/* Dikey: iris + üst kapak (aşağı bakınca ikisi de iner) */
 function dikey(lm,iris,kapak,a,b){
 const cy=(lm[a].y+lm[b].y)/2;
 const w=Math.abs(lm[b].x-lm[a].x)||.01;
@@ -314,11 +337,9 @@ if(!isOn)return;
 if(!r.multiFaceLandmarks?.length){setEyes(0,0);kirp(['gozL','gozR','bgozL','bgozR'],1);yaz('Yüz bulunamadı, kameraya bak.');return}
 const lm=r.multiFaceLandmarks[0];
 mimikOku(lm);
-/* Aynadaki gibi: senin sağ gözün ekranda sağda */
 const sag=aciklik(lm,0,159,145,33,133), sol=aciklik(lm,1,386,374,362,263);
 const sagInik=sag<KIRPMA, solInik=sol<KIRPMA, ikisi=sagInik&&solInik;
 if(!ikisi)inikten=0; else if(!inikten)inikten=performance.now();
-/* Kısa kapanma = kırpma, uzun süren = aşağı bakış */
 const asagi=ikisi&&performance.now()-inikten>KIRPMA_SURESI;
 kirp(['gozR','bgozR'],sagInik&&!asagi?0:1);
 kirp(['gozL','bgozL'],solInik&&!asagi?0:1);
@@ -327,10 +348,14 @@ if(sagInik||solInik){if(ikisi)yaz('😌 Göz kırptın');return}
 const acik=Math.min(1,(sag+sol)/2);
 const x=(yatay(lm,468,33,133)+yatay(lm,473,362,263))/2;
 const y=(dikey(lm,468,159,33,133)+dikey(lm,473,386,362,263))/2;
-/* Beklemeden başlar, ilk karelerde merkezi kendisi oturtur */
-if(kare<KALIBRASYON){kare++; merkezY+=(y-merkezY)/kare; merkezA+=(acik-merkezA)/kare;}
+if(kare<KALIBRASYON){
+kare++;
+merkezY+=(y-merkezY)/kare;
+merkezA+=(acik-merkezA)/kare;
+yaz(`🎯 Kalibre ediliyor... %${Math.round(kare/KALIBRASYON*100)}`);
+return;
+}
 let dy=(y-merkezY)*DIKEY_HASSASIYET;
-/* Kapağın inmesi de aşağı bakışın işareti */
 dy+=Math.max(0,merkezA-acik-.06)*ASAGI_GUCU;
 setEyes(sinirla(-x*2.2),sinirla(dy));
 });
