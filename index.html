@@ -61,6 +61,7 @@ footer{text-align:center;padding:24px;color:var(--m);font-size:14px}
 <p>HOLMAX gerçek dünyayı kapatmaz. Gerçek dünyayı dijital ortama taşır, yapay zekâ ile birleştirir ve bakışınla kontrol etmeni sağlar.</p>
 <button class="btn primary" id="camBtn">📷 Kamerayı Aç</button>
 <button class="btn ghost" onclick="openBig()">👁️ Tam Ekran Göz Modu</button>
+<button class="btn ghost" onclick="sifirla()">🔄 Gözleri Sıfırla</button>
 
 <div class="box">
 <svg viewBox="0 0 700 430" fill="none" style="max-width:600px;margin:auto">
@@ -75,7 +76,7 @@ footer{text-align:center;padding:24px;color:var(--m);font-size:14px}
 <path d="M172 165 Q180 118 260 112 Q350 102 440 112 Q520 118 528 165 Q540 260 485 282 Q430 298 385 268 Q350 246 315 268 Q270 298 215 282 Q160 260 172 165Z" fill="url(#vizor)" stroke="#38e8ff" stroke-width="3"/>
 <path d="M192 152 Q260 122 390 126" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".18"/>
 <g id="gozL" transform="translate(270,195) scale(.62)"></g><g id="gozR" transform="translate(430,195) scale(.62)"></g>
-<path d="M280 340 H420 M295 358 H405 M312 376 H388" stroke="#38e8ff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+
 <circle id="sensor" cx="350" cy="130" r="5" fill="#64748b"/>
 <text id="hud" x="350" y="80" fill="#38e8ff" font-size="14" font-weight="bold" text-anchor="middle">AI • OFF</text>
 </svg>
@@ -210,6 +211,46 @@ return document.getElementById(id);
 const eyeL=gozCiz('gozL','eyeL'),eyeR=gozCiz('gozR','eyeR');
 const bigL=gozCiz('bgozL','bigL'),bigR=gozCiz('bgozR','bigR');
 
+/* Mimikler: kaşlar, ağız, baş eğme */
+const YUZLER=[
+{svg:eyeL.closest('svg'),sol:270,sag:430,kas:150,agiz:348,o:1},
+{svg:bigL.closest('svg'),sol:210,sag:490,kas:68,agiz:272,o:1.4}];
+YUZLER.forEach(f=>{
+const ciz=()=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+p.setAttribute('stroke','#38e8ff');p.setAttribute('stroke-width',5);p.setAttribute('stroke-linecap','round');p.setAttribute('fill','none');
+f.svg.appendChild(p);return p};
+f.k1=ciz();f.k2=ciz();f.a=ciz();f.a.setAttribute('fill','#061427');
+});
+let taban=null,mimik='';
+const yumusak={k1:0,k2:0,ac:0,gul:0,aci:0};
+function mimikCiz(){
+const m=yumusak;
+YUZLER.forEach(f=>{
+const o=f.o,kas=(x,d)=>`M${x-30*o} ${f.kas-d*24*o} Q${x} ${f.kas-12*o-d*30*o} ${x+30*o} ${f.kas-d*24*o}`;
+f.k1.setAttribute('d',kas(f.sol,m.k1));f.k2.setAttribute('d',kas(f.sag,m.k2));
+const w=(36+m.gul*14)*o,y=f.agiz,uc=y-m.gul*12*o,orta=y+m.gul*12*o,ac=m.ac*34*o;
+f.a.setAttribute('d',`M${350-w} ${uc} Q350 ${orta-ac*.5} ${350+w} ${uc} Q350 ${orta+ac*1.5} ${350-w} ${uc}Z`);
+f.svg.style.transform=`rotate(${m.aci}deg)`;
+});
+}
+function mimikOku(lm){
+const u=(a,b)=>Math.hypot(lm[a].x-lm[b].x,(lm[a].y-lm[b].y)*.75);
+const d=u(33,263)||.01;
+const v={k1:u(334,386)/d,k2:u(105,159)/d,ac:u(13,14)/d,
+gul:((lm[13].y+lm[14].y)/2-(lm[61].y+lm[291].y)/2)*.75/d,gen:u(61,291)/d};
+if(!taban)taban={...v};
+const s01=x=>Math.max(-1,Math.min(1,x));
+const hedef={k1:s01((v.k1-taban.k1)*9),k2:s01((v.k2-taban.k2)*9),
+ac:Math.max(0,s01((v.ac-.04)*3)),
+gul:s01((v.gul-taban.gul)*12+(v.gen-taban.gen)*4),
+aci:-Math.atan2((lm[263].y-lm[33].y)*.75,lm[263].x-lm[33].x)*57.3*.6};
+for(const n in yumusak)yumusak[n]+=(hedef[n]-yumusak[n])*.4;
+mimik=yumusak.ac>.35?' • 😮 Ağzın açık':yumusak.gul>.4?' • 😊 Gülümsüyorsun':(yumusak.k1+yumusak.k2)/2>.4?' • 🤨 Kaşlar havada':'';
+mimikCiz();
+}
+function mimikSifirla(){taban=null;mimik='';for(const n in yumusak)yumusak[n]=0;mimikCiz()}
+mimikCiz();
+
 /* Kırpma: 1 = açık, 0 = kapalı */
 function kirp(kaplar,acik){
 const k=Math.max(.04,acik);
@@ -223,19 +264,21 @@ const enAcik=[.28,.28];
 /* Her gözün açıklığını kişiye göre ölçer */
 function aciklik(lm,n,ust,alt,a,b){
 const o=Math.hypot(lm[alt].x-lm[ust].x,(lm[alt].y-lm[ust].y)*.75)/(Math.hypot(lm[b].x-lm[a].x,(lm[b].y-lm[a].y)*.75)||.01);
-enAcik[n]=Math.max(o,enAcik[n]*.998,.18);
+enAcik[n]=Math.max(o,o>enAcik[n]*.7?enAcik[n]*.995:enAcik[n],.18); // kapak inikken ölçü bozulmaz
 return o/enAcik[n]; // 1 = tam açık
 }
 const statusEl=document.getElementById('status'),bigStatus=document.getElementById('bigStatus');
 const video=document.getElementById('preview'),btn=document.getElementById('camBtn');
 let sx=0,sy=0,camera=null,isOn=false;
 let kare=0,merkezY=0,merkezA=0;
-const KIRPMA=.25;     // bunun altı kırpma sayılır
+const KIRPMA=.45;          // kapak bu oranın altındaysa inik
+const KIRPMA_SURESI=350;   // ms; daha uzunsa aşağı bakış
+let inikten=0;
 const ASAGI_GUCU=2.5; // aşağı bakış gücü
 const KALIBRASYON=30;      // merkezin oturduğu ilk kare sayısı
 const DIKEY_HASSASIYET=2.2; // az hareket ederse artır, titrerse azalt
 
-function yaz(t){statusEl.textContent=t;bigStatus.textContent=t}
+function yaz(t){statusEl.textContent=bigStatus.textContent=t+mimik}
 const sinirla=v=>Math.max(-1,Math.min(1,v));
 
 function setEyes(dx,dy){
@@ -268,15 +311,20 @@ const fm=new FaceMesh({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/fa
 fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
 fm.onResults(r=>{
 if(!isOn)return;
-if(!r.multiFaceLandmarks?.length){yaz('Yüz bulunamadı, kameraya bak.');return}
+if(!r.multiFaceLandmarks?.length){setEyes(0,0);kirp(['gozL','gozR','bgozL','bgozR'],1);yaz('Yüz bulunamadı, kameraya bak.');return}
 const lm=r.multiFaceLandmarks[0];
+mimikOku(lm);
 /* Aynadaki gibi: senin sağ gözün ekranda sağda */
 const sag=aciklik(lm,0,159,145,33,133), sol=aciklik(lm,1,386,374,362,263);
-/* Sadece neredeyse tamamen kapanınca kırpma say; yarı inik kapak = aşağı bakış */
-const gorunum=o=>o<KIRPMA?0:Math.min(1,.55+(o-KIRPMA));
-kirp(['gozR','bgozR'],gorunum(sag)); kirp(['gozL','bgozL'],gorunum(sol));
-if(sag<KIRPMA||sol<KIRPMA){if(sag<KIRPMA&&sol<KIRPMA)yaz('😌 Göz kırptın');return}
-const acik=(sag+sol)/2;
+const sagInik=sag<KIRPMA, solInik=sol<KIRPMA, ikisi=sagInik&&solInik;
+if(!ikisi)inikten=0; else if(!inikten)inikten=performance.now();
+/* Kısa kapanma = kırpma, uzun süren = aşağı bakış */
+const asagi=ikisi&&performance.now()-inikten>KIRPMA_SURESI;
+kirp(['gozR','bgozR'],sagInik&&!asagi?0:1);
+kirp(['gozL','bgozL'],solInik&&!asagi?0:1);
+if(asagi){setEyes(sx,1);return}
+if(sagInik||solInik){if(ikisi)yaz('😌 Göz kırptın');return}
+const acik=Math.min(1,(sag+sol)/2);
 const x=(yatay(lm,468,33,133)+yatay(lm,473,362,263))/2;
 const y=(dikey(lm,468,159,33,133)+dikey(lm,473,386,362,263))/2;
 /* Beklemeden başlar, ilk karelerde merkezi kendisi oturtur */
@@ -286,7 +334,14 @@ let dy=(y-merkezY)*DIKEY_HASSASIYET;
 dy+=Math.max(0,merkezA-acik-.06)*ASAGI_GUCU;
 setEyes(sinirla(-x*2.2),sinirla(dy));
 });
+function sifirla(){
+mimikSifirla();
+kare=0; merkezY=0; merkezA=0; inikten=0; sx=0; sy=0; enAcik.fill(.28);
+[eyeL,eyeR,bigL,bigR].forEach(e=>e.setAttribute('transform','translate(0,0)'));
+kirp(['gozL','gozR','bgozL','bgozR'],1);
+}
 function stopCam(){
+sifirla();
 isOn=false; kare=0; merkezY=0; merkezA=0;
 if(video.srcObject){video.srcObject.getTracks().forEach(t=>t.stop());video.srcObject=null}
 if(camera&&camera.stop)camera.stop();
