@@ -4,487 +4,308 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HOLMAX | Dünyayı İstediğin Gibi Gör</title>
-<meta name="description" content="HOLMAX yapay zekâ destekli, göz kontrollü yeni nesil akıllı gözlük sistemi. Dünyayı istediğin gibi gör.">
-<meta property="og:title" content="HOLMAX | Dünyayı İstediğin Gibi Gör">
-<meta property="og:description" content="Gerçek dünyayı kapatmayan, bakışınla kontrol edebildiğin yapay zekâ destekli akıllı gözlük.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<meta name="description" content="HOLMAX yapay zekâ destekli, göz kontrollü akıllı gözlük sistemi.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#040d1a;--card:#09182d;--a:#38e8ff;--b:#0077ff;--t:#f0f6fc;--m:#94a3b8;--line:rgba(56,232,255,.25)}
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',Arial,sans-serif}
-h1,h2,h3,.logo{font-family:'Space Grotesk',Arial,sans-serif}
-body{background:var(--bg);color:var(--t);line-height:1.75}
-header{position:sticky;top:0;background:rgba(4,13,26,.92);backdrop-filter:blur(10px);padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);z-index:9}
-.logo{font-size:24px;font-weight:700;letter-spacing:2px;cursor:pointer;display:flex;align-items:center;gap:10px}.logo span{color:var(--a)}
-.tagline{color:var(--m);font-size:14px}
-@media(max-width:520px){.tagline{display:none}}
-.hero{text-align:center;padding:50px 5% 30px;background:radial-gradient(circle at top,rgba(0,119,255,.28),transparent 65%)}
-.badge{display:inline-block;border:1px solid var(--a);color:var(--a);padding:6px 16px;border-radius:99px;font-size:12px;letter-spacing:1.2px;font-weight:600}
-h1{font-size:clamp(34px,7vw,58px);line-height:1.12;margin:20px 0}h1 span{color:var(--a)}
-.hero p{color:var(--m);max-width:720px;margin:auto;font-size:16px}
-.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;border:0;font-weight:700;cursor:pointer;font-size:15px;transition:transform .15s ease,opacity .15s ease}
-.btn:hover{transform:translateY(-1px)}
-.primary{background:linear-gradient(135deg,var(--a),var(--b));color:#04101f}
-.primary.off{background:#ef4444;color:#fff}
-.ghost{background:rgba(9,24,45,.7);color:#fff;border:1px solid var(--line)}
-.box{max-width:820px;margin:30px auto 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;position:relative;overflow:hidden}
-.box svg{width:100%;height:auto;display:block;transform-origin:center}
-.kapak,.cizgi{transition:transform .08s ease-out}
-#preview{position:absolute;right:12px;top:12px;width:96px;height:72px;object-fit:cover;border:2px solid var(--a);border-radius:10px;transform:scaleX(-1);display:none;opacity:.92}
-@media(max-width:520px){#preview{width:76px;height:57px}}
-#status{color:var(--a);font-weight:700;font-size:16px;margin-top:10px;min-height:28px}
-.wrap{max-width:1100px;margin:auto;padding:48px 5%}
-h2{text-align:center;font-size:34px;margin-bottom:10px}h2 span{color:var(--a)}
-.sub{text-align:center;color:var(--m);max-width:700px;margin:0 auto 30px}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.menu button{background:var(--card);color:var(--t);border:1px solid var(--line);border-radius:18px;padding:28px 22px;text-align:left;cursor:pointer;transition:border-color .2s ease,transform .2s ease}
-.menu button:hover{border-color:var(--a);transform:translateY(-3px)}
-.menu .icon{font-size:40px}.menu h3{font-size:21px;margin:10px 0 6px}.menu p{color:var(--m);font-size:15px}
-.menu .go{color:var(--a);font-weight:700;margin-top:14px;font-size:14px}
-.page{display:none;max-width:900px;margin:auto;padding:40px 5% 60px}
-.page.active{display:block}
-.back{background:transparent;color:var(--a);border:1px solid var(--line);padding:10px 18px;border-radius:9px;cursor:pointer;font-weight:700;margin-bottom:24px}
-.visual{background:linear-gradient(135deg,rgba(56,232,255,.16),rgba(0,119,255,.08));border:1px solid var(--line);border-radius:20px;padding:36px 20px;text-align:center;font-size:66px;margin:24px 0}
-.visual small{display:block;font-size:15px;color:var(--m);margin-top:10px;font-family:'Inter',Arial,sans-serif}
-.page h2{text-align:left}.page h3{color:var(--a);margin:26px 0 8px;font-size:22px}
-.page p{color:#cbd5e1;margin-bottom:14px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
-.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
-.step b{font-size:34px}.step p{color:var(--m);font-size:15px}
-.contact{background:var(--card);border-top:1px solid var(--line);padding:52px 5%;text-align:center}
-.contact-grid{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;max-width:920px;margin-left:auto;margin-right:auto}
-.contact-item{background:#0d2440;color:#fff;text-decoration:none;padding:13px 20px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:15px;transition:border-color .2s ease}
-a.contact-item:hover{border-color:var(--a)}
-footer{text-align:center;padding:24px;color:var(--m);font-size:14px}
-#bigMode{display:none;position:fixed;inset:0;background:#040d1a;z-index:99;flex-direction:column;align-items:center;justify-content:center}
-#bigMode.on{display:flex}
-#bigMode svg{width:96vw;max-width:900px;transform-origin:center}
-#bigStatus{color:var(--a);font-size:22px;font-weight:700;margin-top:10px;text-align:center;padding:0 16px}
-#closeBig{position:absolute;top:16px;right:16px;background:#ef4444;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer}
+:root{--bg:#050b16;--card:#0b1628;--a:#4fe3ff;--b:#1873ff;--t:#eef5fc;--m:#91a3bb;--line:rgba(140,190,255,.14)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font:16px/1.7 Inter,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.15}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(5,11,22,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font-size:23px;font-weight:700;letter-spacing:3px}.logo b,h1 b{color:var(--a)}
+nav{display:flex;gap:26px;font-size:14px;color:var(--m)}nav a:hover{color:var(--t)}
+@media(max-width:640px){nav{display:none}}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.tag{color:var(--a);font-size:13px;font-weight:600}
+h1{font-size:clamp(38px,5.6vw,64px);margin:14px 0 18px}
+.lead{color:var(--m);font-size:17px;max-width:480px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--t);padding:12px 20px;border-radius:12px;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--a)}.btn:disabled{opacity:.45;cursor:default}
+.btn.main{background:linear-gradient(135deg,var(--a),var(--b));color:#03111f;border:0}
+.demo{background:radial-gradient(circle at 50% 0,#122b50,var(--card) 65%);border:1px solid var(--line);border-radius:24px;padding:18px;position:relative}
+#stage svg{display:block;width:100%;max-height:62vh}
+#prompt{text-align:center;font-weight:600;min-height:28px;color:var(--a)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:3px 14px;font-size:13px;color:var(--m)}
+.chips span.on{color:#03111f;background:var(--a)}
+.note{font-size:12px;color:var(--m);text-align:center;margin-top:10px}
+video{display:none}
+.demo.full{position:fixed;inset:0;z-index:20;border-radius:0;display:flex;flex-direction:column;justify-content:center;background:var(--bg)}
+.demo.full #stage svg{max-height:74vh}
+#exit{display:none;position:absolute;top:16px;right:16px}.demo.full #exit{display:block}
+section{padding-top:72px;padding-bottom:24px}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card i{font-style:normal;font-size:30px}.card h3{font-size:20px;margin:12px 0 8px}.card p{color:var(--m);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--m);margin-top:8px}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:48px 0;color:var(--m);font-size:14px}
+.contact{display:flex;flex-wrap:wrap;gap:12px 32px;color:var(--t);margin:14px 0 28px}
 </style>
 </head>
 <body>
 
-<header>
-<div class="logo" onclick="showPage('home')">HOL<span>MAX</span></div>
-<div class="tagline">Dünyayı istediğin gibi gör</div>
-</header>
+<header><div class="wrap">
+<a class="logo" href="#top">HOL<b>MAX</b></a>
+<nav><a href="#nedir">HOLMAX nedir?</a><a href="#nasil">Nasıl çalışır?</a><a href="#alanlar">Kullanım</a><a href="#sss">SSS</a><a href="#iletisim">İletişim</a></nav>
+</div></header>
 
-<div id="home" class="page active" style="max-width:none;padding:0">
-<div class="hero">
-<div class="badge">YAPAY ZEKÂ DESTEKLİ AKILLI GÖZLÜK</div>
-<h1>Dünyayı <span>İstediğin Gibi</span> Gör.</h1>
-<p>HOLMAX gerçek dünyayı kapatmaz. Gerçek dünyayı dijital ortama taşır, yapay zekâ ile birleştirir ve bakışınla kontrol etmeni sağlar.</p>
+<main id="top">
+<div class="wrap hero">
+<div>
+<div class="tag">Yapay zekâ destekli akıllı gözlük</div>
+<h1>Dünyayı <b>istediğin gibi</b> gör.</h1>
+<p class="lead">HOLMAX gerçek dünyayı kapatmaz. Onu yapay zekâyla birleştirir ve bakışınla kontrol etmeni sağlar.</p>
 <div class="actions">
-<button class="btn primary" id="camBtn">📷 Kamerayı Aç</button>
-<button class="btn ghost" onclick="openBig()">👁️ Tam Ekran Göz Modu</button>
-<button class="btn ghost" onclick="sifirla()">🔄 Gözleri Sıfırla</button>
+<button class="btn main" id="cam">Kamerayı aç</button>
+<button class="btn" id="recal" disabled>Yeniden kalibre et</button>
+<button class="btn" id="full">Tam ekran</button>
+</div>
 </div>
 
-<div class="box">
-<svg viewBox="0 0 700 430" fill="none" style="max-width:600px;margin:auto">
+<div class="demo" id="demo">
+<button class="btn" id="exit">✕ Kapat</button>
+<div id="stage">
+<svg id="face" viewBox="0 0 700 430" fill="none">
 <defs>
-<linearGradient id="kabuk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8eef6"/><stop offset=".5" stop-color="#8fa0b8"/><stop offset="1" stop-color="#2b3a52"/></linearGradient>
-<linearGradient id="vizor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b3a63"/><stop offset=".45" stop-color="#050d1c"/><stop offset="1" stop-color="#0a2850"/></linearGradient>
+<linearGradient id="shell" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f1f5fb"/><stop offset=".55" stop-color="#8598b3"/><stop offset="1" stop-color="#27364f"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1d3f6e"/><stop offset=".45" stop-color="#040b18"/><stop offset="1" stop-color="#0b2a55"/></linearGradient>
+<radialGradient id="iris"><stop offset=".3" stop-color="#012a5c"/><stop offset=".75" stop-color="#1873ff"/><stop offset="1" stop-color="#4fe3ff"/></radialGradient>
+<clipPath id="almond"><path d="M-40 0Q-20-26 0-26Q20-26 40 0Q20 26 0 26Q-20 26-40 0Z"/></clipPath>
 </defs>
-<path d="M150 230 C140 80 235 22 350 22 C465 22 560 80 550 230 C546 320 500 385 430 400 Q350 415 270 400 C200 385 154 320 150 230Z" fill="url(#kabuk)"/>
-<path d="M305 25 Q350 15 395 25 L380 112 Q350 105 320 112Z" fill="#17263e"/>
-<rect x="128" y="175" width="40" height="95" rx="18" fill="#17263e" stroke="#38e8ff" stroke-width="2"/>
-<rect x="532" y="175" width="40" height="95" rx="18" fill="#17263e" stroke="#38e8ff" stroke-width="2"/>
-<path d="M172 165 Q180 118 260 112 Q350 102 440 112 Q520 118 528 165 Q540 260 485 282 Q430 298 385 268 Q350 246 315 268 Q270 298 215 282 Q160 260 172 165Z" fill="url(#vizor)" stroke="#38e8ff" stroke-width="3"/>
-<path d="M192 152 Q260 122 390 126" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".18"/>
-<g id="gozL" transform="translate(270,195) scale(.62)"></g><g id="gozR" transform="translate(430,195) scale(.62)"></g>
-
-<circle id="sensor" cx="350" cy="130" r="5" fill="#64748b"/>
-<text id="hud" x="350" y="80" fill="#38e8ff" font-size="14" font-weight="bold" text-anchor="middle">AI • OFF</text>
+<g id="head" style="transform-origin:350px 320px">
+<path d="M150 230C140 80 235 22 350 22S560 80 550 230C546 320 500 385 430 400Q350 415 270 400C200 385 154 320 150 230Z" fill="url(#shell)"/>
+<path d="M305 25Q350 15 395 25L380 112Q350 105 320 112Z" fill="#14213a"/>
+<rect x="128" y="175" width="40" height="95" rx="18" fill="#14213a" stroke="#4fe3ff" stroke-width="2"/>
+<rect x="532" y="175" width="40" height="95" rx="18" fill="#14213a" stroke="#4fe3ff" stroke-width="2"/>
+<path d="M172 165Q180 118 260 112Q350 102 440 112Q520 118 528 165Q540 260 485 282Q430 298 385 268Q350 246 315 268Q270 298 215 282Q160 260 172 165Z" fill="url(#glass)" stroke="#4fe3ff" stroke-width="3"/>
+<g id="eyes"></g>
+<path id="browL" stroke="#4fe3ff" stroke-width="4" stroke-linecap="round"/>
+<path id="browR" stroke="#4fe3ff" stroke-width="4" stroke-linecap="round"/>
+<path id="mouth" fill="#0a1426" stroke="#4fe3ff" stroke-width="4" stroke-linejoin="round"/>
+<circle id="led" cx="350" cy="132" r="5" fill="#64748b"/>
+</g>
 </svg>
-<video id="preview" autoplay playsinline muted></video>
-<div id="status">Kamera kapalı.</div>
+</div>
+<div id="prompt">Demoyu başlatmak için kamerayı aç.</div>
+<div class="chips" id="chips"><span>Sol</span><span>Sağ</span><span>Yukarı</span><span>Aşağı</span><span>Kırpma</span><span>Gülümseme</span></div>
+<div class="note">Görüntü cihazında işlenir, kaydedilmez.</div>
+<video id="video" playsinline muted></video>
 </div>
 </div>
 
-<div class="wrap">
-<h2>HOLMAX'ı <span>Keşfet</span></h2>
-<p class="sub">Bir karta tıkla, o konu ayrı sayfada detaylı olarak açılsın.</p>
-<div class="menu">
-<button onclick="showPage('nedir')"><div class="icon">🕶️</div><h3>HOLMAX Nedir?</h3><p>Normal gözlükten farkı ne, ne işe yarıyor?</p><div class="go">Sayfayı Aç →</div></button>
-<button onclick="showPage('nasil')"><div class="icon">👁️</div><h3>Nasıl Çalışır?</h3><p>Göz takibi ve komut sistemi adım adım.</p><div class="go">Sayfayı Aç →</div></button>
-<button onclick="showPage('ozellikler')"><div class="icon">🤖</div><h3>Özellikler</h3><p>Yapay zekâ, cisimsiz asistan ve daha fazlası.</p><div class="go">Sayfayı Aç →</div></button>
-<button onclick="showPage('kullanim')"><div class="icon">🌍</div><h3>Kullanım Alanları</h3><p>Eğitimden oyuna, günlük hayattan işe.</p><div class="go">Sayfayı Aç →</div></button>
-<button onclick="showPage('vizyon')"><div class="icon">🚀</div><h3>Vizyonumuz</h3><p>HOLMAX ile geleceğin dünyası nasıl olacak?</p><div class="go">Sayfayı Aç →</div></button>
-<button onclick="showPage('sss')"><div class="icon">❓</div><h3>Sık Sorulan Sorular</h3><p>Merak edilen her şeyin cevabı burada.</p><div class="go">Sayfayı Aç →</div></button>
+<section class="wrap" id="nedir">
+<h2>Normal bir gözlükten fazlası</h2>
+<div class="grid">
+<div class="card"><i>🕶️</i><h3>Gerçek dünya açık kalır</h3><p>HOLMAX seni çevrenden koparmaz, gerçek dünyayı dijital katmanla birleştirir.</p></div>
+<div class="card"><i>🤖</i><h3>Cisimsiz asistan</h3><p>Fiziksel bir robot yoktur. Yapay zekâ gözlüğün içinde çalışır ve komutlarını uygular.</p></div>
+<div class="card"><i>🎨</i><h3>Sana özel görünüm</h3><p>Aynı dünyaya bakan herkes onu kendi ihtiyacına ve zevkine göre görür.</p></div>
 </div>
-</div>
-</div>
+</section>
 
-<div id="nedir" class="page"><button class="back" onclick="showPage('home')">← Geri Dön</button>
-<h2>HOLMAX <span>Nedir?</span></h2>
-<div class="visual">🕶️ 🌍 🤖<small>Gerçek dünya + dijital dünya + yapay zekâ</small></div>
-<p>HOLMAX, yapay zekâ destekli yeni nesil bir akıllı gözlük sistemidir. Amacı insanı gerçek dünyadan koparmak değildir. Tam tersine, gerçek dünyayı dijital ortama taşıyarak kullanıcının çevresini daha akıllı, daha kişisel ve daha kontrol edilebilir hale getirmektir.</p>
-<h3>Normal bir gözlük değildir</h3>
-<p>Normal gözlük sadece görmeni sağlar. HOLMAX ise kamera ve sensörleriyle çevreyi algılar, yapay zekâsıyla yorumlar ve senin komutlarına göre dijital görünümü değiştirir. Yani baktığın dünya, senin isteğine göre şekillenir.</p>
-<h3>Herkes için tasarlandı</h3>
-<p>HOLMAX belirli bir meslek grubuna, yaşa veya uzmanlığa özel değildir. Teknolojiyi eller serbest, doğal ve hızlı kullanmak isteyen herkes için düşünülmüştür.</p>
+<section class="wrap" id="nasil">
+<h2>Bak, söyle, gerçekleşsin</h2>
+<div class="grid">
+<div class="card"><i>👁️</i><h3>1. Bak</h3><p>Göz takibi, odağı baktığın yere taşır. Bakışın imlecin olur.</p></div>
+<div class="card"><i>🗣️</i><h3>2. Söyle</h3><p>İstediğini sesli söylersin. Telefona veya fareye gerek kalmaz.</p></div>
+<div class="card"><i>✨</i><h3>3. Gerçekleşsin</h3><p>Yapay zekâ komutu anlar ve işlemi baktığın yerde yapar.</p></div>
 </div>
+</section>
 
-<div id="nasil" class="page"><button class="back" onclick="showPage('home')">← Geri Dön</button>
-<h2>Nasıl <span>Çalışır?</span></h2>
-<div class="visual">👁️ ➜ 🗣️ ➜ 🤖 ➜ ✨<small>Bak, söyle, yapay zekâ yapsın</small></div>
-<div class="steps">
-<div class="step"><b>👁️</b><h3>Bak</h3><p>Gözünü nereye çevirirsen sistem odağını oraya taşır.</p></div>
-<div class="step"><b>🗣️</b><h3>Komut Ver</h3><p>Ne istediğini söylersin, yapay zekâ komutu anlar.</p></div>
-<div class="step"><b>🤖</b><h3>Uygulasın</h3><p>Cisimsiz asistan işlemi baktığın yerde gerçekleştirir.</p></div>
+<section class="wrap" id="alanlar">
+<h2>Kullanım alanları</h2>
+<div class="grid">
+<div class="card"><i>🎓</i><h3>Eğitim</h3><p>Baktığın konunun açıklaması anında karşına gelir.</p></div>
+<div class="card"><i>🎮</i><h3>Oyun</h3><p>Çevren oyun alanına dönüşür.</p></div>
+<div class="card"><i>💼</i><h3>İş</h3><p>Toplantı notları, belgeler ve hatırlatmalar bakış alanında.</p></div>
+<div class="card"><i>🏠</i><h3>Günlük hayat</h3><p>Yol tarifi ve çeviri eller serbest.</p></div>
 </div>
-<p>Kontrol için telefona dokunmana, fare kullanmana veya ek bir cihaz taşımana gerek yoktur. Bakışın imlecin, sesin komutun, yapay zekâ ise yardımcın olur.</p>
-<h3>Yapay zekâ ile insan zihninin uyumu</h3>
-<p>HOLMAX, yapay zekâ ile insan zihni arasında bir köprü kurar. Kullanıcı ne istediğini belirtir, sistem bunu dijital dünyada uygular.</p>
-</div>
+</section>
 
-<div id="ozellikler" class="page"><button class="back" onclick="showPage('home')">← Geri Dön</button>
-<h2>Öne Çıkan <span>Özellikler</span></h2>
-<div class="visual">🧠 ⚡ 👁️ 🎨<small>Akıllı, hızlı, bakışla kontrol, kişiye özel</small></div>
-<h3>🤖 Cisimsiz dijital asistan</h3><p>Ortada fiziksel bir robot yoktur. Asistan tamamen gözlüğün içinde çalışır, bakışınla birlikte hareket eder ve komutlarını yerine getirir.</p>
-<h3>👁️ Bakışla kontrol</h3><p>Göz takibi sayesinde baktığın yer seçilir. Böylece ellerin doluyken bile sistemi kullanabilirsin.</p>
-<h3>🎨 Kişiye özel görünüm</h3><p>Herkes aynı dünyaya baksa bile herkes dünyayı kendi istediği gibi görebilir.</p>
-<h3>⚡ Doğal ve hızlı kullanım</h3><p>Menüler arasında kaybolmak yerine bakmak ve söylemek yeterlidir.</p>
-</div>
+<section class="wrap" id="sss">
+<h2>Sık sorulan sorular</h2>
+<details><summary>Sanal gerçeklik gözlüğü mü?</summary><p>Tam olarak değil. Gerçek dünyayı kapatmaz, dijital ortamla birleştirir.</p></details>
+<details><summary>Ellerimi kullanmam gerekir mi?</summary><p>Temel kontrol göz takibi ve komutlarla yapılır.</p></details>
+<details><summary>Kimler kullanabilir?</summary><p>HOLMAX herkes için tasarlanmıştır.</p></details>
+<details><summary>Vizyonunuz ne?</summary><p>Teknolojiyi insanın önüne konan bir ekran değil, bakışının bir parçası yapmak.</p></details>
+</section>
+</main>
 
-<div id="kullanim" class="page"><button class="back" onclick="showPage('home')">← Geri Dön</button>
-<h2>Kullanım <span>Alanları</span></h2>
-<div class="visual">🎓 🎮 💼 🏠<small>Eğitim, oyun, iş ve günlük hayat</small></div>
-<h3>🎓 Eğitim</h3><p>Dersler gözünün önünde canlanabilir, baktığın konunun açıklaması anında karşına çıkabilir.</p>
-<h3>🎮 Oyun ve eğlence</h3><p>Oyun gerçek dünyayla birleşir, çevren oyun alanına dönüşür.</p>
-<h3>💼 İş hayatı</h3><p>Toplantı bilgileri, belgeler ve hatırlatmalar bakış alanına gelebilir.</p>
-<h3>🏠 Günlük hayat</h3><p>Yol tarifi, çeviri, bilgi ve hatırlatmalar eller serbest kullanılabilir.</p>
-</div>
-
-<div id="vizyon" class="page"><button class="back" onclick="showPage('home')">← Geri Dön</button>
-<h2>Vizyonumuz</h2>
-<div class="visual">🚀 🌍 ✨<small>Dünyayı istediğin gibi gör</small></div>
-<p>HOLMAX'ın vizyonu, teknolojiyi insanın önüne bir ekran olarak koymak değil, insanın bakışının bir parçası haline getirmektir.</p>
-<p>Gelecekte insanlar dünyaya sadece bakmayacak; dünyayı kendi ihtiyaçlarına, zevklerine ve hayallerine göre görebilecek. HOLMAX bu geleceğe atılan adımdır.</p>
-<p><b>Dünyayı istediğin gibi gör.</b></p>
-</div>
-
-<div id="sss" class="page"><button class="back" onclick="showPage('home')">← Geri Dön</button>
-<h2>Sık Sorulan <span>Sorular</span></h2>
-<div class="visual">❓💬<small>Merak edilenler</small></div>
-<h3>Sanal gerçeklik gözlüğü mü?</h3><p>Tam olarak değil. Gerçek dünyayı kapatmaz, gerçek dünyayı dijital ortamla birleştirir.</p>
-<h3>Ellerimi kullanmam gerekir mi?</h3><p>Hayır, temel kontrol göz takibi ve komut sistemiyle yapılır.</p>
-<h3>Kimler kullanabilir?</h3><p>Herkes. HOLMAX herkes için tasarlanmıştır.</p>
-<h3>Asistan nerede?</h3><p>Fiziksel bir gövdesi yoktur, gözlüğün içinde çalışan yapay zekâdır.</p>
-</div>
-
+<footer id="iletisim"><div class="wrap">
+<h3>İletişim</h3>
 <div class="contact">
-<h2>İletişim</h2>
-<p style="color:#94a3b8">HOLMAX hakkında bilgi almak veya bizimle iletişime geçmek için:</p>
-<div class="contact-grid">
-<a class="contact-item" href="mailto:info@holmax.tech">✉️ info@holmax.tech</a>
-<a class="contact-item" href="tel:+908504410024">📞 +90 (850) 441 00 24</a>
-<a class="contact-item" href="https://www.holmax.tech" target="_blank" rel="noopener">🌐 www.holmax.tech</a>
-<div class="contact-item">📍 Teknopark İstanbul, Pendik</div>
+<a href="mailto:info@holmax.tech">info@holmax.tech</a>
+<a href="tel:+908504410024">+90 (850) 441 00 24</a>
+<a href="https://www.holmax.tech" target="_blank" rel="noopener">www.holmax.tech</a>
+<span>Teknopark İstanbul, Pendik</span>
 </div>
-</div>
-<footer>© 2026 HOLMAX — Dünyayı istediğin gibi gör.</footer>
-
-<div id="bigMode">
-<button id="closeBig" onclick="closeBig()">✕ Kapat</button>
-<svg viewBox="0 0 700 320" fill="none">
-<g id="bgozL" transform="translate(210,160) scale(1.4)"></g><g id="bgozR" transform="translate(490,160) scale(1.4)"></g>
-</svg>
-<div id="bigStatus">Kamera kapalı, önce kamerayı aç.</div>
-</div>
+© 2026 HOLMAX. Dünyayı istediğin gibi gör.
+</div></footer>
 
 <script>
-const PAGES=['home','nedir','nasil','ozellikler','kullanim','vizyon','sss'];
-function showPage(id,push=true){
-if(!PAGES.includes(id))id='home';
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-if(push&&location.hash!=='#'+id)history.pushState(null,'',id==='home'?'#home':'#'+id);
-window.scrollTo({top:0,behavior:'smooth'});
-}
-window.addEventListener('popstate',()=>showPage((location.hash||'#home').slice(1),false));
-if(location.hash)showPage(location.hash.slice(1),false);
+const $=id=>document.getElementById(id);
+const CDN='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+const MODEL='https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+const video=$('video'), chips=[...$('chips').children];
 
-function openBig(){document.getElementById('bigMode').classList.add('on')}
-function closeBig(){document.getElementById('bigMode').classList.remove('on')}
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
-<script>
-/* Modern göz tasarımı */
-const BADEM='M-64 0 Q-32 -44 0 -44 Q32 -44 64 0 Q32 44 0 44 Q-32 44 -64 0Z';
-function gozCiz(kap,id){
-document.getElementById(kap).innerHTML=`
-<defs><clipPath id="c${id}"><path d="${BADEM}"/></clipPath>
-<radialGradient id="g${id}"><stop offset=".3" stop-color="#001b3d"/><stop offset=".7" stop-color="#0077ff"/><stop offset="1" stop-color="#38e8ff"/></radialGradient></defs>
-<g class="kapak">
-<path d="${BADEM}" fill="#061427"/>
-<g clip-path="url(#c${id})"><g id="${id}">
-<circle r="34" fill="#38e8ff" opacity=".15"/>
-<circle r="27" fill="url(#g${id})"/>
-<circle r="20" fill="none" stroke="#9ff6ff" stroke-width="1.5" stroke-dasharray="3 5"/>
-<circle r="10" fill="#01060f"/>
-<circle cx="8" cy="-9" r="4.5" fill="#fff"/><circle cx="-7" cy="8" r="2" fill="#fff" opacity=".6"/>
-</g></g></g>
-<path class="cizgi" d="${BADEM}" fill="none" stroke="#38e8ff" stroke-width="2.5"/>`;
-return document.getElementById(id);
-}
-const eyeL=gozCiz('gozL','eyeL'),eyeR=gozCiz('gozR','eyeR');
-const bigL=gozCiz('bgozL','bigL'),bigR=gozCiz('bgozR','bigR');
+/* ---------- Çizim ---------- */
+const ALMOND='M-40 0Q-20-26 0-26Q20-26 40 0Q20 26 0 26Q-20 26-40 0Z';
+$('eyes').innerHTML=[285,415].map(x=>`
+<g transform="translate(${x},200)"><g class="lid">
+<path d="${ALMOND}" fill="#071428"/>
+<g clip-path="url(#almond)"><g class="iris">
+<circle r="17" fill="url(#iris)"/><circle r="12" stroke="#b8f4ff" stroke-dasharray="2 4"/>
+<circle r="6" fill="#01060f"/><circle cx="5" cy="-6" r="3" fill="#fff"/></g></g>
+<path d="${ALMOND}" stroke="#4fe3ff" stroke-width="2.5"/>
+</g></g>`).join('');
+const lids=document.querySelectorAll('.lid'), irises=document.querySelectorAll('.iris');
 
-/* Mimikler: kaşlar, ağız, baş eğme */
-const YUZLER=[
-{svg:eyeL.closest('svg'),sol:270,sag:430,kas:150,agiz:348,o:1},
-{svg:bigL.closest('svg'),sol:210,sag:490,kas:68,agiz:272,o:1.4}];
-YUZLER.forEach(f=>{
-const ciz=()=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');
-p.setAttribute('stroke','#38e8ff');p.setAttribute('stroke-width',5);p.setAttribute('stroke-linecap','round');p.setAttribute('fill','none');
-f.svg.appendChild(p);return p};
-f.k1=ciz();f.k2=ciz();f.a=ciz();f.a.setAttribute('fill','#061427');
-});
-let taban=null,mimik='';
-const yumusak={k1:0,k2:0,ac:0,gul:0,aci:0};
-function mimikCiz(){
-const m=yumusak;
-YUZLER.forEach(f=>{
-const o=f.o,kas=(x,d)=>`M${x-30*o} ${f.kas-d*24*o} Q${x} ${f.kas-12*o-d*30*o} ${x+30*o} ${f.kas-d*24*o}`;
-f.k1.setAttribute('d',kas(f.sol,m.k1));f.k2.setAttribute('d',kas(f.sag,m.k2));
-const w=(36+m.gul*14)*o,y=f.agiz,uc=y-m.gul*12*o,orta=y+m.gul*12*o,ac=m.ac*34*o;
-f.a.setAttribute('d',`M${350-w} ${uc} Q350 ${orta-ac*.5} ${350+w} ${uc} Q350 ${orta+ac*1.5} ${350-w} ${uc}Z`);
-f.svg.style.transform=`rotate(${m.aci}deg)`;
-});
-}
-function mimikOku(lm){
-const u=(a,b)=>Math.hypot(lm[a].x-lm[b].x,(lm[a].y-lm[b].y)*.75);
-const d=u(33,263)||.01;
-const v={k1:u(334,386)/d,k2:u(105,159)/d,ac:u(13,14)/d,
-gul:((lm[13].y+lm[14].y)/2-(lm[61].y+lm[291].y)/2)*.75/d,gen:u(61,291)/d};
-if(!taban)taban={...v};
-const s01=x=>Math.max(-1,Math.min(1,x));
-const hedef={k1:s01((v.k1-taban.k1)*9),k2:s01((v.k2-taban.k2)*9),
-ac:Math.max(0,s01((v.ac-.04)*3)),
-gul:s01((v.gul-taban.gul)*12+(v.gen-taban.gen)*4),
-aci:-Math.atan2((lm[263].y-lm[33].y)*.75,lm[263].x-lm[33].x)*57.3*.6};
-for(const n in yumusak)yumusak[n]+=(hedef[n]-yumusak[n])*.4;
-mimik=yumusak.ac>.35?' • 😮 Ağzın açık':yumusak.gul>.4?' • 😊 Gülümsüyorsun':(yumusak.k1+yumusak.k2)/2>.4?' • 🤨 Kaşlar havada':'';
-mimikCiz();
-}
-function mimikSifirla(){taban=null;mimik='';for(const n in yumusak)yumusak[n]=0;mimikCiz()}
-mimikCiz();
+const zero=()=>({x:0,y:0,openL:1,openR:1,brow:0,smile:0,jaw:0,roll:0});
+let target=zero(), now=zero();
 
-/* Kırpma: 1 = açık, 0 = kapalı */
-function kirp(kaplar,acik){
-const k=Math.max(.04,acik);
-kaplar.forEach(id=>{
-const g=document.getElementById(id);
-g.querySelector('.kapak').setAttribute('transform',`scale(1,${k})`);
-g.querySelector('.cizgi').setAttribute('transform',`scale(1,${k})`);
-});
-}
-const enAcik=[.28,.28];
-function aciklik(lm,n,ust,alt,a,b){
-const o=Math.hypot(lm[alt].x-lm[ust].x,(lm[alt].y-lm[ust].y)*.75)/(Math.hypot(lm[b].x-lm[a].x,(lm[b].y-lm[a].y)*.75)||.01);
-enAcik[n]=Math.max(o,o>enAcik[n]*.7?enAcik[n]*.995:enAcik[n],.18);
-return o/enAcik[n];
-}
-const statusEl=document.getElementById('status'),bigStatus=document.getElementById('bigStatus');
-const video=document.getElementById('preview'),btn=document.getElementById('camBtn');
-let sx=0,sy=0,camera=null,isOn=false;
-let kare=0,merkezY=0,merkezA=0;
-const KIRPMA=.45;
-const KIRPMA_SURESI=350;
-let inikten=0;
-const ASAGI_GUCU=2.5;
-const KALIBRASYON=30;
-const DIKEY_HASSASIYET=2.2;
-
-function yaz(t){statusEl.textContent=bigStatus.textContent=t+mimik}
-const sinirla=v=>Math.max(-1,Math.min(1,v));
-
-function setEyes(dx,dy){
-sx+=(dx-sx)*.35; sy+=(dy-sy)*.35;
-const x=sx*30, y=sy*18;
-eyeL.setAttribute('transform',`translate(${x},${y})`);
-eyeR.setAttribute('transform',`translate(${x},${y})`);
-bigL.setAttribute('transform',`translate(${x},${y})`);
-bigR.setAttribute('transform',`translate(${x},${y})`);
-let txt='👁️ Ortaya bakıyorsun';
-if(sx<-0.35)txt='⬅️ Sola bakıyorsun';
-else if(sx>0.35)txt='➡️ Sağa bakıyorsun';
-else if(sy<-0.25)txt='⬆️ Yukarı bakıyorsun';
-else if(sy>0.25)txt='⬇️ Aşağı bakıyorsun';
-yaz(txt);
-}
-function yatay(lm,i,a,b){
-const cx=(lm[a].x+lm[b].x)/2;
-const w=Math.abs(lm[b].x-lm[a].x)||.01;
-return (lm[i].x-cx)/(w/2);
-}
-function dikey(lm,iris,kapak,a,b){
-const cy=(lm[a].y+lm[b].y)/2;
-const w=Math.abs(lm[b].x-lm[a].x)||.01;
-return ((lm[iris].y-cy)+(lm[kapak].y-cy))/(w/2);
-}
-const fm=new FaceMesh({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${f}`});
-fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
-fm.onResults(r=>{
-if(!isOn)return;
-if(!r.multiFaceLandmarks?.length){setEyes(0,0);kirp(['gozL','gozR','bgozL','bgozR'],1);yaz('Yüz bulunamadı, kameraya bak.');return}
-const lm=r.multiFaceLandmarks[0];
-mimikOku(lm);
-const sag=aciklik(lm,0,159,145,33,133), sol=aciklik(lm,1,386,374,362,263);
-const sagInik=sag<KIRPMA, solInik=sol<KIRPMA, ikisi=sagInik&&solInik;
-if(!ikisi)inikten=0; else if(!inikten)inikten=performance.now();
-const asagi=ikisi&&performance.now()-inikten>KIRPMA_SURESI;
-kirp(['gozR','bgozR'],sagInik&&!asagi?0:1);
-kirp(['gozL','bgozL'],solInik&&!asagi?0:1);
-if(asagi){setEyes(sx,1);return}
-if(sagInik||solInik){if(ikisi)yaz('😌 Göz kırptın');return}
-const acik=Math.min(1,(sag+sol)/2);
-const x=(yatay(lm,468,33,133)+yatay(lm,473,362,263))/2;
-const y=(dikey(lm,468,159,33,133)+dikey(lm,473,386,362,263))/2;
-if(kare<KALIBRASYON){
-kare++;
-merkezY+=(y-merkezY)/kare;
-merkezA+=(acik-merkezA)/kare;
-yaz(`🎯 Kalibre ediliyor... %${Math.round(kare/KALIBRASYON*100)}`);
-return;
-}
-let dy=(y-merkezY)*DIKEY_HASSASIYET;
-dy+=Math.max(0,merkezA-acik-.06)*ASAGI_GUCU;
-setEyes(sinirla(-x*2.2),sinirla(dy));
-});
-function sifirla(){
-mimikSifirla();
-kare=0; merkezY=0; merkezA=0; inikten=0; sx=0; sy=0; enAcik.fill(.28);
-[eyeL,eyeR,bigL,bigR].forEach(e=>e.setAttribute('transform','translate(0,0)'));
-kirp(['gozL','gozR','bgozL','bgozR'],1);
-}
-function stopCam(){
-sifirla();
-isOn=false; kare=0; merkezY=0; merkezA=0;
-if(video.srcObject){video.srcObject.getTracks().forEach(t=>t.stop());video.srcObject=null}
-if(camera&&camera.stop)camera.stop();
-video.style.display='none'; sx=0; sy=0;
-kirp(['gozL','gozR','bgozL','bgozR'],1);
-[eyeL,eyeR,bigL,bigR].forEach(e=>e.setAttribute('transform','translate(0,0)'));
-document.getElementById('sensor').setAttribute('fill','#64748b');
-document.getElementById('hud').textContent='AI • OFF';
-btn.textContent='📷 Kamerayı Aç'; btn.classList.remove('off');
-statusEl.textContent='Kamera kapalı.'; bigStatus.textContent='Kamera kapalı, önce kamerayı aç.';
-}
-btn.onclick=async()=>{
-if(isOn){stopCam();return}
-btn.textContent='Kamera izni bekleniyor...';
-try{
-camera=new Camera(video,{onFrame:async()=>{if(isOn)await fm.send({image:video})},width:640,height:480});
-isOn=true; await camera.start();
-video.style.display='block';
-document.getElementById('sensor').setAttribute('fill','#38e8ff');
-document.getElementById('hud').textContent='AI • ON';
-btn.textContent='⏹️ Kamerayı Kapat'; btn.classList.add('off');
-yaz('👁️ Kamera açık, ortaya bak.');
-}catch(e){stopCam();statusEl.textContent='Kamera açılamadı, izin verdiğinden emin ol.'}
-};
-</script>
-  <style>
-/* Logo boşluğu */
-.logo{gap:0}
-/* Durum yazıları ayrı etiketler halinde */
-#status,#bigStatus{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.cip{background:rgba(56,232,255,.1);border:1px solid var(--line);border-radius:99px;padding:4px 16px;font-size:15px}
-.btn:disabled{opacity:.6;cursor:wait}
-/* Telefonda kamera önizlemesi başlığın üstüne binmesin */
-@media(max-width:700px){#preview{position:static;margin:8px auto 0}}
-</style>
-<script>
-/* Gözleri küçült */
-document.getElementById('gozL').setAttribute('transform','translate(282,195) scale(.45)');
-document.getElementById('gozR').setAttribute('transform','translate(418,195) scale(.45)');
-document.getElementById('bgozL').setAttribute('transform','translate(235,160) scale(1)');
-document.getElementById('bgozR').setAttribute('transform','translate(465,160) scale(1)');
-
-/* Kaşlar gözlerin üstüne gelsin, iç içe geçmesin */
-Object.assign(YUZLER[0],{sol:282,sag:418,kas:158,o:.75});
-Object.assign(YUZLER[1],{sol:235,sag:465,kas:92,o:1.2});
-mimikCiz();
-
-/* Bakış ve mimik yazıları ayrı görünsün */
-yaz=function(t){
-  const html=[t,mimik.replace(' • ','')].filter(Boolean)
-    .map(s=>`<span class="cip">${s}</span>`).join('');
-  statusEl.innerHTML=bigStatus.innerHTML=html;
-};
-
-/* İzin beklerken butona ikinci kez basılmasın */
-const eskiTik=btn.onclick;
-btn.onclick=async()=>{
-  btn.disabled=true;
-  try{await eskiTik()}finally{btn.disabled=false}
-};
-</script>
-  <script>
-let asagiA=null, ornekler=null, kapaliAn=0;
-
-const ogretBtn=document.createElement('button');
-ogretBtn.className='btn ghost';
-ogretBtn.textContent='⬇️ Aşağı Bakışı Öğret';
-document.querySelector('.actions').appendChild(ogretBtn);
-
-ogretBtn.onclick=()=>{
-  if(!isOn||kare<KALIBRASYON){yaz('Önce kamerayı aç ve kalibrasyonu bekle.');return}
-  ogretBtn.disabled=true;
-  yaz('Aşağı bak ve öyle kal...');
-  setTimeout(()=>{ornekler=[]},1500);
-  setTimeout(()=>{
-    const l=(ornekler||[]).sort((a,b)=>a-b);
-    const orta=l[Math.floor(l.length/2)];
-    ornekler=null; ogretBtn.disabled=false;
-    if(orta!==undefined&&merkezA-orta>.08){asagiA=orta;yaz('✅ Aşağı bakış öğrenildi.')}
-    else yaz('Olmadı, biraz daha aşağı bakıp tekrar dene.');
-  },4000);
-};
-
-fm.onResults(r=>{
-  if(!isOn)return;
-  if(!r.multiFaceLandmarks?.length){
-    setEyes(0,0);kirp(['gozL','gozR','bgozL','bgozR'],1);
-    yaz('Yüz bulunamadı, kameraya bak.');return;
+function render(){
+  for(const k in now){
+    const speed=k.startsWith('open')?.65:.3;
+    now[k]+=(target[k]-now[k])*speed;
   }
-  const lm=r.multiFaceLandmarks[0];
-  mimikOku(lm);
-  const sag=aciklik(lm,0,159,145,33,133), sol=aciklik(lm,1,386,374,362,263);
-  const acik=Math.min(1,(sag+sol)/2);
-  if(ornekler){ornekler.push(acik);return}
+  irises.forEach(e=>e.setAttribute('transform',`translate(${now.x*20},${now.y*13})`));
+  [now.openL,now.openR].forEach((o,i)=>lids[i].setAttribute('transform',`scale(1,${Math.max(.06,o)})`));
+  const by=158-now.brow*14;
+  $('browL').setAttribute('d',`M258 ${by}Q285 ${by-11} 312 ${by}`);
+  $('browR').setAttribute('d',`M388 ${by}Q415 ${by-11} 442 ${by}`);
+  const w=34+now.smile*16, c=345-now.smile*11, mid=345+now.smile*12, open=now.jaw*36;
+  $('mouth').setAttribute('d',`M${350-w} ${c}Q350 ${mid-open*.4} ${350+w} ${c}Q350 ${mid+open*1.5} ${350-w} ${c}Z`);
+  $('head').style.transform=`rotate(${now.roll}deg)`;
+  requestAnimationFrame(render);
+}
+render();
 
-  const x=(yatay(lm,468,33,133)+yatay(lm,473,362,263))/2;
-  const y=(dikey(lm,468,159,33,133)+dikey(lm,473,386,362,263))/2;
-  if(kare<KALIBRASYON){
-    kare++; merkezY+=(y-merkezY)/kare; merkezA+=(acik-merkezA)/kare;
-    yaz(`🎯 Ortaya bak... %${Math.round(kare/KALIBRASYON*100)}`);return;
+/* ---------- Kalibrasyon: önce orta, sonra aşağı ---------- */
+const STEPS=[
+  {key:'center',text:'Ekranın ortasına bak',wait:900,take:1400},
+  {key:'down',text:'Gözlerini kapatmadan aşağı bak',wait:1500,take:1600}
+];
+let cal={}, step=0, stepStart=0, samples=[];
+function calibrate(){cal={};step=0;stepStart=performance.now();samples=[];target=zero()}
+
+const median=a=>[...a].sort((p,q)=>p-q)[a.length>>1];
+function collect(v,t){
+  const s=STEPS[step], passed=t-stepStart;
+  $('prompt').textContent=`${step+1}/2 · ${s.text}`;
+  if(passed>s.wait)samples.push(v);
+  if(passed<s.wait+s.take||!samples.length)return;
+  cal[s.key]={};
+  for(const k in v)cal[s.key][k]=median(samples.map(q=>q[k]));
+  step++; stepStart=t; samples=[];
+}
+
+/* ---------- Yüz verisini yorumlama ---------- */
+const clamp=(v,a=-1,b=1)=>Math.min(b,Math.max(a,v));
+function measure(res){
+  const b={};
+  res.faceBlendshapes[0].categories.forEach(c=>b[c.categoryName]=c.score);
+  const lm=res.faceLandmarks[0];
+  return {
+    x:(b.eyeLookInLeft-b.eyeLookOutLeft+b.eyeLookOutRight-b.eyeLookInRight)/2,
+    y:(b.eyeLookDownLeft+b.eyeLookDownRight-b.eyeLookUpLeft-b.eyeLookUpRight)/2,
+    blinkL:b.eyeBlinkLeft, blinkR:b.eyeBlinkRight,
+    brow:b.browInnerUp, smile:(b.mouthSmileLeft+b.mouthSmileRight)/2, jaw:b.jawOpen,
+    roll:-Math.atan2((lm[263].y-lm[33].y)*video.videoHeight,(lm[263].x-lm[33].x)*video.videoWidth)*180/Math.PI
+  };
+}
+
+function apply(v){
+  const c=cal.center, d=cal.down;
+  const range=Math.max(.15,d.y-c.y);          // senin aşağı bakış mesafen
+  const dy=v.y-c.y;
+  const lookingDown=dy>range*.45;
+  /* Aşağı bakarken kapak iner: kırpma eşiğini senin ölçümüne göre yükselt */
+  const limit=lookingDown?clamp(Math.max(d.blinkL,d.blinkR)+.22,.6,.85):.5;
+  const closedL=v.blinkL>limit, closedR=v.blinkR>limit;
+
+  target.openL=closedL?0:1;
+  target.openR=closedR?0:1;
+  if(!(closedL&&closedR)){
+    target.x=clamp((v.x-c.x)*2.2);
+    target.y=clamp(dy>0?dy/range:dy*3);
   }
+  target.brow=clamp((v.brow-c.brow)*2,0,1);
+  target.smile=clamp((v.smile-c.smile)*2,0,1);
+  target.jaw=clamp(v.jaw*1.6,0,1);
+  target.roll=clamp(v.roll*.6,-15,15);
 
-  /* Kırpma sınırı, öğrenilen aşağı bakışın belirgin altında */
-  const hedef=asagiA??merkezA-.3;
-  const sinir=Math.max(.12,hedef*.6);
-  const sagK=sag<sinir, solK=sol<sinir;
-  if(!(sagK&&solK))kapaliAn=0; else if(!kapaliAn)kapaliAn=performance.now();
-  const uzun=kapaliAn&&performance.now()-kapaliAn>400;
+  const state=[target.x<-.35,target.x>.35,target.y<-.35,target.y>.4,closedL||closedR,target.smile>.4];
+  chips.forEach((el,i)=>el.classList.toggle('on',state[i]));
+  $('prompt').textContent='Takip aktif';
+}
 
-  kirp(['gozR','bgozR'],sagK&&!uzun?0:1);
-  kirp(['gozL','bgozL'],solK&&!uzun?0:1);
-  if(uzun){setEyes(sx,1);return}
-  if(sagK||solK)return;
+/* ---------- Kamera ---------- */
+let model=null, stream=null, running=false, lastFrame=-1;
 
-  const inis=(merkezA-acik)/Math.max(.1,merkezA-hedef);
-  const dy=inis>.4?inis:(y-merkezY)*DIKEY_HASSASIYET;
-  setEyes(sinirla(-x*2.2),sinirla(dy));
-});
+async function loadModel(){
+  if(model)return;
+  const {FaceLandmarker,FilesetResolver}=await import(CDN+'/vision_bundle.mjs');
+  const files=await FilesetResolver.forVisionTasks(CDN+'/wasm');
+  model=await FaceLandmarker.createFromOptions(files,{
+    baseOptions:{modelAssetPath:MODEL},runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true});
+}
+
+function loop(){
+  if(!running)return;
+  if(video.currentTime!==lastFrame){
+    lastFrame=video.currentTime;
+    const t=performance.now(), res=model.detectForVideo(video,t);
+    if(res.faceBlendshapes?.length){
+      const v=measure(res);
+      step<STEPS.length?collect(v,t):apply(v);
+    }else{
+      $('prompt').textContent='Yüzün görünmüyor, kameraya bak.';
+      target=zero(); stepStart=t; samples=[];
+    }
+  }
+  requestAnimationFrame(loop);
+}
+
+function stop(message='Kamera kapalı.'){
+  running=false;
+  stream?.getTracks().forEach(t=>t.stop());
+  stream=null; video.srcObject=null; target=zero();
+  chips.forEach(el=>el.classList.remove('on'));
+  $('led').setAttribute('fill','#64748b');
+  $('cam').textContent='Kamerayı aç'; $('recal').disabled=true;
+  $('prompt').textContent=message;
+}
+
+$('cam').onclick=async()=>{
+  if(running)return stop();
+  $('cam').disabled=true;
+  $('prompt').textContent='Hazırlanıyor...';
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480}});
+    video.srcObject=stream; await video.play();
+    await loadModel();
+    running=true; calibrate(); loop();
+    $('led').setAttribute('fill','#4fe3ff');
+    $('cam').textContent='Kamerayı kapat'; $('recal').disabled=false;
+  }catch(e){
+    console.error(e);
+    stop(e.name==='NotAllowedError'?'Kamera izni verilmedi.':'Başlatılamadı. İnternetini ve kamerayı kontrol et.');
+  }finally{$('cam').disabled=false}
+};
+$('recal').onclick=calibrate;
+
+/* ---------- Tam ekran ---------- */
+const full=on=>{$('demo').classList.toggle('full',on);document.body.style.overflow=on?'hidden':''};
+$('full').onclick=()=>full(true);
+$('exit').onclick=()=>full(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')full(false)});
 </script>
 </body>
 </html>
