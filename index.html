@@ -392,5 +392,41 @@ yaz('👁️ Kamera açık, ortaya bak.');
 }catch(e){stopCam();statusEl.textContent='Kamera açılamadı, izin verdiğinden emin ol.'}
 };
 </script>
+  <style>
+/* Logo boşluğu */
+.logo{gap:0}
+/* Durum yazıları ayrı etiketler halinde */
+#status,#bigStatus{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.cip{background:rgba(56,232,255,.1);border:1px solid var(--line);border-radius:99px;padding:4px 16px;font-size:15px}
+.btn:disabled{opacity:.6;cursor:wait}
+/* Telefonda kamera önizlemesi başlığın üstüne binmesin */
+@media(max-width:700px){#preview{position:static;margin:8px auto 0}}
+</style>
+<script>
+/* Gözleri küçült */
+document.getElementById('gozL').setAttribute('transform','translate(282,195) scale(.45)');
+document.getElementById('gozR').setAttribute('transform','translate(418,195) scale(.45)');
+document.getElementById('bgozL').setAttribute('transform','translate(235,160) scale(1)');
+document.getElementById('bgozR').setAttribute('transform','translate(465,160) scale(1)');
+
+/* Kaşlar gözlerin üstüne gelsin, iç içe geçmesin */
+Object.assign(YUZLER[0],{sol:282,sag:418,kas:158,o:.75});
+Object.assign(YUZLER[1],{sol:235,sag:465,kas:92,o:1.2});
+mimikCiz();
+
+/* Bakış ve mimik yazıları ayrı görünsün */
+yaz=function(t){
+  const html=[t,mimik.replace(' • ','')].filter(Boolean)
+    .map(s=>`<span class="cip">${s}</span>`).join('');
+  statusEl.innerHTML=bigStatus.innerHTML=html;
+};
+
+/* İzin beklerken butona ikinci kez basılmasın */
+const eskiTik=btn.onclick;
+btn.onclick=async()=>{
+  btn.disabled=true;
+  try{await eskiTik()}finally{btn.disabled=false}
+};
+</script>
 </body>
 </html>
