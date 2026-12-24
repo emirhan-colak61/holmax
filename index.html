@@ -71,9 +71,7 @@ footer{text-align:center;padding:24px;color:var(--m);font-size:14px}
 <path d="M95 80 H315 L300 215 Q295 245 260 245 H150 Q115 245 108 215 L95 80Z" fill="url(#l)" stroke="url(#f)" stroke-width="9"/>
 <path d="M385 80 H605 L592 215 Q585 245 550 245 H440 Q405 245 400 215 L385 80Z" fill="url(#l)" stroke="url(#f)" stroke-width="9"/>
 <path d="M315 110 Q350 90 385 110" stroke="url(#f)" stroke-width="10" stroke-linecap="round"/>
-<ellipse cx="205" cy="165" rx="58" ry="42" fill="white"/><ellipse cx="495" cy="165" rx="58" ry="42" fill="white"/>
-<g id="eyeL"><circle cx="205" cy="165" r="26" fill="#0077ff"/><circle cx="205" cy="165" r="12" fill="#040d1a"/><circle cx="213" cy="156" r="5" fill="white"/></g>
-<g id="eyeR"><circle cx="495" cy="165" r="26" fill="#0077ff"/><circle cx="495" cy="165" r="12" fill="#040d1a"/><circle cx="503" cy="156" r="5" fill="white"/></g>
+<g id="gozL" transform="translate(205,165)"></g><g id="gozR" transform="translate(495,165)"></g>
 <circle cx="115" cy="100" r="8" fill="#040d1a" stroke="#38e8ff" stroke-width="3"/>
 <circle cx="585" cy="100" r="8" fill="#040d1a" stroke="#38e8ff" stroke-width="3"/>
 <circle id="sensor" cx="350" cy="100" r="6" fill="#64748b"/>
@@ -174,10 +172,7 @@ footer{text-align:center;padding:24px;color:var(--m);font-size:14px}
 <div id="bigMode">
 <button id="closeBig" onclick="closeBig()">✕ Kapat</button>
 <svg viewBox="0 0 700 320" fill="none">
-<ellipse cx="185" cy="160" rx="130" ry="105" fill="white"/>
-<ellipse cx="515" cy="160" rx="130" ry="105" fill="white"/>
-<g id="bigL"><circle cx="185" cy="160" r="58" fill="#0077ff"/><circle cx="185" cy="160" r="27" fill="#040d1a"/><circle cx="203" cy="140" r="11" fill="white"/></g>
-<g id="bigR"><circle cx="515" cy="160" r="58" fill="#0077ff"/><circle cx="515" cy="160" r="27" fill="#040d1a"/><circle cx="533" cy="140" r="11" fill="white"/></g>
+<g id="bgozL" transform="translate(185,160) scale(2.1)"></g><g id="bgozR" transform="translate(515,160) scale(2.1)"></g>
 </svg>
 <div id="bigStatus">Kamera kapalı, önce kamerayı aç.</div>
 </div>
@@ -194,13 +189,48 @@ function closeBig(){document.getElementById('bigMode').classList.remove('on')}
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
 <script>
-const eyeL=document.getElementById('eyeL'),eyeR=document.getElementById('eyeR');
-const bigL=document.getElementById('bigL'),bigR=document.getElementById('bigR');
+/* Modern göz tasarımı */
+const BADEM='M-64 0 Q-32 -44 0 -44 Q32 -44 64 0 Q32 44 0 44 Q-32 44 -64 0Z';
+function gozCiz(kap,id){
+document.getElementById(kap).innerHTML=`
+<defs><clipPath id="c${id}"><path d="${BADEM}"/></clipPath>
+<radialGradient id="g${id}"><stop offset=".3" stop-color="#001b3d"/><stop offset=".7" stop-color="#0077ff"/><stop offset="1" stop-color="#38e8ff"/></radialGradient></defs>
+<g class="kapak">
+<path d="${BADEM}" fill="#061427"/>
+<g clip-path="url(#c${id})"><g id="${id}">
+<circle r="34" fill="#38e8ff" opacity=".15"/>
+<circle r="27" fill="url(#g${id})"/>
+<circle r="20" fill="none" stroke="#9ff6ff" stroke-width="1.5" stroke-dasharray="3 5"/>
+<circle r="10" fill="#01060f"/>
+<circle cx="8" cy="-9" r="4.5" fill="#fff"/><circle cx="-7" cy="8" r="2" fill="#fff" opacity=".6"/>
+</g></g></g>
+<path class="cizgi" d="${BADEM}" fill="none" stroke="#38e8ff" stroke-width="2.5"/>`;
+return document.getElementById(id);
+}
+const eyeL=gozCiz('gozL','eyeL'),eyeR=gozCiz('gozR','eyeR');
+const bigL=gozCiz('bgozL','bigL'),bigR=gozCiz('bgozR','bigR');
+
+/* Kırpma: 1 = açık, 0 = kapalı */
+function kirp(kaplar,acik){
+const k=Math.max(.04,acik);
+kaplar.forEach(id=>{
+const g=document.getElementById(id);
+g.querySelector('.kapak').setAttribute('transform',`scale(1,${k})`);
+g.querySelector('.cizgi').setAttribute('transform',`scale(1,${k})`);
+});
+}
+const enAcik=[.28,.28];
+/* Her gözün açıklığını kişiye göre ölçer */
+function aciklik(lm,n,ust,alt,a,b){
+const o=Math.hypot(lm[alt].x-lm[ust].x,(lm[alt].y-lm[ust].y)*.75)/(Math.hypot(lm[b].x-lm[a].x,(lm[b].y-lm[a].y)*.75)||.01);
+enAcik[n]=Math.max(o,enAcik[n]*.998,.18);
+return Math.max(0,Math.min(1,(o/enAcik[n]-.3)/.5));
+}
 const statusEl=document.getElementById('status'),bigStatus=document.getElementById('bigStatus');
 const video=document.getElementById('preview'),btn=document.getElementById('camBtn');
 let sx=0,sy=0,camera=null,isOn=false;
 let kare=0,merkezY=0;
-const KALIBRASYON=30;      // açılışta ortaya bakılan kare sayısı
+const KALIBRASYON=30;      // merkezin oturduğu ilk kare sayısı
 const DIKEY_HASSASIYET=2.2; // az hareket ederse artır, titrerse azalt
 
 function yaz(t){statusEl.textContent=t;bigStatus.textContent=t}
@@ -208,11 +238,11 @@ const sinirla=v=>Math.max(-1,Math.min(1,v));
 
 function setEyes(dx,dy){
 sx+=(dx-sx)*.35; sy+=(dy-sy)*.35;
-const x=sx*34, y=sy*26, bx=sx*62, by=sy*50;
+const x=sx*30, y=sy*18;
 eyeL.setAttribute('transform',`translate(${x},${y})`);
 eyeR.setAttribute('transform',`translate(${x},${y})`);
-bigL.setAttribute('transform',`translate(${bx},${by})`);
-bigR.setAttribute('transform',`translate(${bx},${by})`);
+bigL.setAttribute('transform',`translate(${x},${y})`);
+bigR.setAttribute('transform',`translate(${x},${y})`);
 let txt='👁️ Ortaya bakıyorsun';
 if(sx<-0.35)txt='⬅️ Sola bakıyorsun';
 else if(sx>0.35)txt='➡️ Sağa bakıyorsun';
@@ -232,31 +262,28 @@ const cy=(lm[a].y+lm[b].y)/2;
 const w=Math.abs(lm[b].x-lm[a].x)||.01;
 return ((lm[iris].y-cy)+(lm[kapak].y-cy))/(w/2);
 }
-/* Göz kırparken ölçüm alma */
-function kapali(lm,ust,alt,a,b){
-return Math.abs(lm[alt].y-lm[ust].y)/(Math.abs(lm[b].x-lm[a].x)||.01)<0.1;
-}
 const fm=new FaceMesh({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${f}`});
 fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
 fm.onResults(r=>{
 if(!isOn)return;
 if(!r.multiFaceLandmarks?.length){yaz('Yüz bulunamadı, kameraya bak.');return}
 const lm=r.multiFaceLandmarks[0];
-if(kapali(lm,159,145,33,133)||kapali(lm,386,374,362,263))return;
+/* Aynadaki gibi: senin sağ gözün ekranda sağda */
+const sag=aciklik(lm,0,159,145,33,133), sol=aciklik(lm,1,386,374,362,263);
+kirp(['gozR','bgozR'],sag); kirp(['gozL','bgozL'],sol);
+if(sag<.5||sol<.5){if(sag<.5&&sol<.5)yaz('😌 Göz kırptın');return}
 const x=(yatay(lm,468,33,133)+yatay(lm,473,362,263))/2;
 const y=(dikey(lm,468,159,33,133)+dikey(lm,473,386,362,263))/2;
-if(kare<KALIBRASYON){
-kare++; merkezY+=y/KALIBRASYON;
-yaz('Kalibrasyon: ekranın ortasına bak...');
-return;
-}
-setEyes(sinirla(-x*2.2),sinirla((merkezY-y)*DIKEY_HASSASIYET));
+/* Beklemeden başlar, ilk karelerde merkezi kendisi oturtur */
+if(kare<KALIBRASYON){kare++; merkezY+=(y-merkezY)/kare;}
+setEyes(sinirla(-x*2.2),sinirla((y-merkezY)*DIKEY_HASSASIYET));
 });
 function stopCam(){
 isOn=false; kare=0; merkezY=0;
 if(video.srcObject){video.srcObject.getTracks().forEach(t=>t.stop());video.srcObject=null}
 if(camera&&camera.stop)camera.stop();
 video.style.display='none'; sx=0; sy=0;
+kirp(['gozL','gozR','bgozL','bgozR'],1);
 [eyeL,eyeR,bigL,bigR].forEach(e=>e.setAttribute('transform','translate(0,0)'));
 document.getElementById('sensor').setAttribute('fill','#64748b');
 document.getElementById('hud').textContent='AI • OFF';
