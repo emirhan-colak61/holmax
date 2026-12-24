@@ -224,12 +224,14 @@ const enAcik=[.28,.28];
 function aciklik(lm,n,ust,alt,a,b){
 const o=Math.hypot(lm[alt].x-lm[ust].x,(lm[alt].y-lm[ust].y)*.75)/(Math.hypot(lm[b].x-lm[a].x,(lm[b].y-lm[a].y)*.75)||.01);
 enAcik[n]=Math.max(o,enAcik[n]*.998,.18);
-return Math.max(0,Math.min(1,(o/enAcik[n]-.3)/.5));
+return o/enAcik[n]; // 1 = tam açık
 }
 const statusEl=document.getElementById('status'),bigStatus=document.getElementById('bigStatus');
 const video=document.getElementById('preview'),btn=document.getElementById('camBtn');
 let sx=0,sy=0,camera=null,isOn=false;
-let kare=0,merkezY=0;
+let kare=0,merkezY=0,merkezA=0;
+const KIRPMA=.25;     // bunun altı kırpma sayılır
+const ASAGI_GUCU=2.5; // aşağı bakış gücü
 const KALIBRASYON=30;      // merkezin oturduğu ilk kare sayısı
 const DIKEY_HASSASIYET=2.2; // az hareket ederse artır, titrerse azalt
 
@@ -270,16 +272,22 @@ if(!r.multiFaceLandmarks?.length){yaz('Yüz bulunamadı, kameraya bak.');return}
 const lm=r.multiFaceLandmarks[0];
 /* Aynadaki gibi: senin sağ gözün ekranda sağda */
 const sag=aciklik(lm,0,159,145,33,133), sol=aciklik(lm,1,386,374,362,263);
-kirp(['gozR','bgozR'],sag); kirp(['gozL','bgozL'],sol);
-if(sag<.5||sol<.5){if(sag<.5&&sol<.5)yaz('😌 Göz kırptın');return}
+/* Sadece neredeyse tamamen kapanınca kırpma say; yarı inik kapak = aşağı bakış */
+const gorunum=o=>o<KIRPMA?0:Math.min(1,.55+(o-KIRPMA));
+kirp(['gozR','bgozR'],gorunum(sag)); kirp(['gozL','bgozL'],gorunum(sol));
+if(sag<KIRPMA||sol<KIRPMA){if(sag<KIRPMA&&sol<KIRPMA)yaz('😌 Göz kırptın');return}
+const acik=(sag+sol)/2;
 const x=(yatay(lm,468,33,133)+yatay(lm,473,362,263))/2;
 const y=(dikey(lm,468,159,33,133)+dikey(lm,473,386,362,263))/2;
 /* Beklemeden başlar, ilk karelerde merkezi kendisi oturtur */
-if(kare<KALIBRASYON){kare++; merkezY+=(y-merkezY)/kare;}
-setEyes(sinirla(-x*2.2),sinirla((y-merkezY)*DIKEY_HASSASIYET));
+if(kare<KALIBRASYON){kare++; merkezY+=(y-merkezY)/kare; merkezA+=(acik-merkezA)/kare;}
+let dy=(y-merkezY)*DIKEY_HASSASIYET;
+/* Kapağın inmesi de aşağı bakışın işareti */
+dy+=Math.max(0,merkezA-acik-.06)*ASAGI_GUCU;
+setEyes(sinirla(-x*2.2),sinirla(dy));
 });
 function stopCam(){
-isOn=false; kare=0; merkezY=0;
+isOn=false; kare=0; merkezY=0; merkezA=0;
 if(video.srcObject){video.srcObject.getTracks().forEach(t=>t.stop());video.srcObject=null}
 if(camera&&camera.stop)camera.stop();
 video.style.display='none'; sx=0; sy=0;
