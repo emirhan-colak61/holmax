@@ -428,5 +428,63 @@ btn.onclick=async()=>{
   try{await eskiTik()}finally{btn.disabled=false}
 };
 </script>
+  <script>
+let asagiA=null, ornekler=null, kapaliAn=0;
+
+const ogretBtn=document.createElement('button');
+ogretBtn.className='btn ghost';
+ogretBtn.textContent='⬇️ Aşağı Bakışı Öğret';
+document.querySelector('.actions').appendChild(ogretBtn);
+
+ogretBtn.onclick=()=>{
+  if(!isOn||kare<KALIBRASYON){yaz('Önce kamerayı aç ve kalibrasyonu bekle.');return}
+  ogretBtn.disabled=true;
+  yaz('Aşağı bak ve öyle kal...');
+  setTimeout(()=>{ornekler=[]},1500);
+  setTimeout(()=>{
+    const l=(ornekler||[]).sort((a,b)=>a-b);
+    const orta=l[Math.floor(l.length/2)];
+    ornekler=null; ogretBtn.disabled=false;
+    if(orta!==undefined&&merkezA-orta>.08){asagiA=orta;yaz('✅ Aşağı bakış öğrenildi.')}
+    else yaz('Olmadı, biraz daha aşağı bakıp tekrar dene.');
+  },4000);
+};
+
+fm.onResults(r=>{
+  if(!isOn)return;
+  if(!r.multiFaceLandmarks?.length){
+    setEyes(0,0);kirp(['gozL','gozR','bgozL','bgozR'],1);
+    yaz('Yüz bulunamadı, kameraya bak.');return;
+  }
+  const lm=r.multiFaceLandmarks[0];
+  mimikOku(lm);
+  const sag=aciklik(lm,0,159,145,33,133), sol=aciklik(lm,1,386,374,362,263);
+  const acik=Math.min(1,(sag+sol)/2);
+  if(ornekler){ornekler.push(acik);return}
+
+  const x=(yatay(lm,468,33,133)+yatay(lm,473,362,263))/2;
+  const y=(dikey(lm,468,159,33,133)+dikey(lm,473,386,362,263))/2;
+  if(kare<KALIBRASYON){
+    kare++; merkezY+=(y-merkezY)/kare; merkezA+=(acik-merkezA)/kare;
+    yaz(`🎯 Ortaya bak... %${Math.round(kare/KALIBRASYON*100)}`);return;
+  }
+
+  /* Kırpma sınırı, öğrenilen aşağı bakışın belirgin altında */
+  const hedef=asagiA??merkezA-.3;
+  const sinir=Math.max(.12,hedef*.6);
+  const sagK=sag<sinir, solK=sol<sinir;
+  if(!(sagK&&solK))kapaliAn=0; else if(!kapaliAn)kapaliAn=performance.now();
+  const uzun=kapaliAn&&performance.now()-kapaliAn>400;
+
+  kirp(['gozR','bgozR'],sagK&&!uzun?0:1);
+  kirp(['gozL','bgozL'],solK&&!uzun?0:1);
+  if(uzun){setEyes(sx,1);return}
+  if(sagK||solK)return;
+
+  const inis=(merkezA-acik)/Math.max(.1,merkezA-hedef);
+  const dy=inis>.4?inis:(y-merkezY)*DIKEY_HASSASIYET;
+  setEyes(sinirla(-x*2.2),sinirla(dy));
+});
+</script>
 </body>
 </html>
